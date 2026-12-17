@@ -19,7 +19,7 @@ permalink: /datasets/
 <section class="dataset-section">
   <h2>数据集</h2>
   <div class="dataset-list">
-    <article class="dataset-card"><span class="dataset-card__index">02</span><div><h3>NL2STL-LoRA</h3><p>将英文无人机导航指令转换为信号时序逻辑（STL）公式。项目开源了 27,998 条训练样本、两阶段 LoRA 权重和推理代码。</p></div><a class="button-link" href="https://github.com/SANIS-HITSZ/NL2STL-LoRA" target="_blank" rel="noopener">访问 NL2STL-LoRA</a></article>
+    <article class="dataset-card"><span class="dataset-card__index">02</span><div><h3>NL2STL</h3><p>将英文无人机导航指令转换为信号时序逻辑（STL）公式。项目开源了 27,998 条训练样本、模型权重和推理代码。</p></div><a class="button-link" href="https://github.com/SANIS-HITSZ/NL2STL-LoRA" target="_blank" rel="noopener">访问 NL2STL</a></article>
     <article class="dataset-card"><span class="dataset-card__index">03</span><div><h3>UWB-AOA 估计数据集</h3><p>基于机器学习的 UWB-AOA 估计数据集，用于无线测向、定位和信号处理相关实验。</p></div><a class="button-link" href="https://github.com/SANIS-HITSZ/SANIS-HITSZ.github.io/raw/refs/heads/cxl_dev/files/UWB_AOA%E4%BC%B0%E8%AE%A1%E6%95%B0%E6%8D%AE%E9%9B%86.zip">下载数据集</a></article>
   </div>
 </section>
