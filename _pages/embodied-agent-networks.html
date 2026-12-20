@@ -1,8 +1,9 @@
 ---
 layout: lab
+research_feature: true
 title: "具身智能体网络与基础设施"
 kicker: "EMBODIED AGENT NETWORKS AND INFRASTRUCTURE"
-subtitle: "当无线网络连接起大规模具身智能体，通信条件如何改变感知、推理与行动？"
+description: "我们研究大规模具身智能体如何通过无线网络协作，以及带宽、时延和断联如何影响感知、推理与行动。"
 permalink: /research/embodied-agent-networks/
 nav_parent: /research/
 ---
@@ -12,68 +13,82 @@ nav_parent: /research/
 {% assign conah = "https://github.com/ppppyq/CoNAH" %}
 {% assign docs = conah | append: "/blob/main/docs/source-zh/rst_source" %}
 
-<div class="agent-hub" id="overview">
-  <section class="agent-intro" aria-labelledby="agent-focus">
+<div class="agent-hub" id="agent-top">
+  <header class="agent-intro">
     <div>
       <a class="agent-back" href="{{ base_path }}/research/#agents">← 返回研究方向</a>
-      <h2 id="agent-focus">从地面机器人到轨道卫星</h2>
-      <p>地面机器人在楼后发现异常，带宽只够传回一小块图像。附近的无人机该飞到楼顶充当中继，还是绕到另一侧直接观察？一个通信问题，也改变了两台机器人的行动选择。</p>
-      <p>我们研究由无线网络连接的具身智能体。机器人、无人机和基站可以接入本地或远程大模型，依据各自的观测自主行动。没有直接接入模型的设备，也能通过工具接口参与协作。例如，智能体可以请求路侧摄像头拍摄视野之外的路口。</p>
-      <p>从城市街区、低空航线到远海和地月空间，网络规模、传播时延和连接窗口各不相同。我们的核心问题是，如何让智能体像感知周围环境一样感知无线链路，并据此决定与谁协作、共享什么、何时行动。</p>
+      <h1>{{ page.title | replace_first: "与", "<wbr>与" }}</h1>
+      <p class="agent-subtitle" lang="en">{{ page.kicker }}</p>
+      <p>我们研究大规模具身智能体如何通过无线网络协作。机器人、无人机与基站可接入大模型，自主决策。未接入模型的设备也能作为工具，供智能体调用。</p>
+      <div class="agent-links">
+        <a href="{{ conah }}">CoNAH 源码 ↗</a>
+        <a href="https://sanis-hitsz.github.io/LAESim/">LAESim 仿真平台 ↗</a>
+      </div>
     </div>
     <img src="{{ base_path }}/assets/images/research/embodied-networks.webp" width="1008" height="878" alt="无人机、地面机器人、基站、路侧摄像头与卫星通过无线链路互联">
-  </section>
+  </header>
 
   <nav class="agent-index" aria-label="本研究方向的页面目录">
-    <a href="#overview">概览</a>
-    <a href="#topics">研究主题</a>
-    <a href="#networks">组网与协作</a>
+    <a href="#overview"><span>研究</span>概览</a>
+    <a href="#networks"><span>无线</span>组网</a>
     <a href="#infrastructure">基础设施</a>
-    <a href="#platforms">实验平台</a>
-    <a href="#cases">应用案例</a>
-    <a href="#evaluation">Benchmarks</a>
-    {% if papers.size > 0 %}<a href="#publications">相关论文</a>{% endif %}
+    <a href="#platforms"><span>实验</span>平台</a>
+    <a href="#cases"><span>应用</span>案例</a>
+    <a href="#evaluation"><span>基准</span>评测</a>
+    {% if papers.size > 0 %}<a href="#publications"><span>相关</span>论文</a>{% endif %}
   </nav>
 
-  <section id="topics" aria-labelledby="agent-topics">
-    <div class="section-heading">
-      <div><p>RESEARCH TOPICS</p><h2 id="agent-topics">通信与智能体决策如何相互影响</h2></div>
-    </div>
-    <div class="agent-topics">
-      <article>
-        <p class="agent-label">Agent Harness</p>
-        <h3>通信原生的智能体架构</h3>
-        <p>让链路状态与视觉观测、记忆一起进入 Agent Loop。研究带宽、时延、抖动和丢包如何影响工具调用与行动顺序，何时在端侧运行模型，何时将推理交给边缘或云端。</p>
-      </article>
-      <article>
-        <p class="agent-label">Agent Communication</p>
-        <h3>面向任务的信息传输</h3>
-        <p>同一处火情，搜索队友需要位置，边缘验证器需要图像。研究如何依据接收方已有的知识、证据时效和剩余通信预算，在坐标、语义摘要、局部图像与完整观测之间选择。</p>
-      </article>
-      <article>
-        <p class="agent-label">Agent Networking</p>
-        <h3>动态组网与跨节点调用</h3>
-        <p>当邻居不断变化，智能体怎样发现可用的传感器、计算资源和中继节点？研究能力描述、服务发现、跨节点工具调用与路由选择，以及设备离线后如何识别失效的能力信息。</p>
-      </article>
-      <article>
-        <p class="agent-label">Multi-Agent Intelligence</p>
-        <h3>分布式记忆与协同决策</h3>
-        <p>多台机器人分别观察同一空间，收到的线索可能过期或互相矛盾。研究如何对齐局部地图、保留信息来源、增量同步记忆，并在分配目标时减少重复搜索与行动冲突。</p>
-      </article>
-      <article>
-        <p class="agent-label">AI for Wireless</p>
-        <h3>智能体参与无线网络优化</h3>
-        <p>通信条件会改变行动，移动也会改变信道。研究如何用历史观测预测覆盖盲区，联合选择飞行位置、中继路径与传输时机，权衡链路改善带来的收益和额外航程、能耗与等待时间。</p>
-      </article>
-      <article>
-        <p class="agent-label">Resilient Autonomy</p>
-        <h3>断联自治与任务委托</h3>
-        <p>失去连接后，哪些操作可在本地继续，哪些必须等待确认？我们研究如何为跨节点委托设定权限、预算和有效期。重连后，双方如何核对回执、消解冲突并避免重复执行物理动作？</p>
-      </article>
-    </div>
-  </section>
+  <div id="overview" class="agent-panel">
+    <article class="agent-highlight">
+      <a class="agent-preview" href="#cases" aria-label="查看城市火情巡检仿真演示">
+        <img src="{{ figures }}urban_fire_demo_confirm.jpg" width="1920" height="1080" alt="仿真中无人机观察到建筑窗口的火焰">
+      </a>
+      <div>
+        <p class="agent-label">LAESim × CoNAH　/　城市巡检</p>
+        <h2>发现火情，信号却断了</h2>
+        <p>楼体挡住了无线信号，边缘智能体收不到无人机拍下的火情图像。无人机该留在原地继续观察，还是先飞回有信号的位置？</p>
+        <div class="agent-links">
+          <a href="#cases">查看巡检过程 →</a>
+          <a href="#evaluation">对比实验结果 →</a>
+        </div>
+      </div>
+    </article>
 
-  <section id="networks" aria-labelledby="agent-networks">
+    <section id="topics" aria-labelledby="agent-topics">
+      <div class="section-heading">
+        <div><p>RESEARCH TOPICS</p><h2 id="agent-topics">研究主题</h2></div>
+      </div>
+      <p class="agent-lead">从城市街区、低空航线到远海和地月空间，传播时延和连接窗口各不相同。我们研究智能体如何感知无线链路，据此决定与谁协作、共享什么、何时行动，以及它们的行动如何反过来改变网络。</p>
+      <div class="agent-topics">
+        <details>
+          <summary>通信原生的智能体架构<span lang="en">Agent Harness</span></summary>
+          <p>让链路状态与视觉观测、记忆一起进入 Agent Loop。研究带宽、时延、抖动和丢包如何影响工具调用与行动顺序，何时在端侧运行模型，何时将推理交给边缘或云端。</p>
+        </details>
+        <details>
+          <summary>面向任务的信息传输<span lang="en">Agent Communication</span></summary>
+          <p>同一处火情，搜索队友需要位置，边缘验证器需要图像。研究如何依据接收方已有的知识、证据时效和剩余通信预算，在坐标、语义摘要、局部图像与完整观测之间选择。</p>
+        </details>
+        <details>
+          <summary>动态组网与跨节点调用<span lang="en">Agent Networking</span></summary>
+          <p>当邻居不断变化，智能体怎样发现可用的传感器、计算资源和中继节点？研究能力描述、服务发现、跨节点工具调用与路由选择，以及设备离线后如何识别失效的能力信息。</p>
+        </details>
+        <details>
+          <summary>分布式记忆与协同决策<span lang="en">Multi-Agent Intelligence</span></summary>
+          <p>多台机器人分别观察同一空间，收到的线索可能过期或互相矛盾。研究如何对齐局部地图、保留信息来源、增量同步记忆，并在分配目标时减少重复搜索与行动冲突。</p>
+        </details>
+        <details>
+          <summary>智能体参与无线网络优化<span lang="en">AI for Wireless</span></summary>
+          <p>通信条件会改变行动，移动也会改变信道。地面机器人在楼后失联，无人机该飞到楼顶充当中继，还是绕到另一侧直接观察？我们研究如何用历史观测预测覆盖盲区，联合选择飞行位置、中继路径与传输时机，权衡链路改善带来的收益和额外航程、能耗与等待时间。</p>
+        </details>
+        <details>
+          <summary>断联自治与任务委托<span lang="en">Resilient Autonomy</span></summary>
+          <p>失去连接后，哪些操作可在本地继续，哪些必须等待确认？我们研究如何为跨节点委托设定权限、预算和有效期。重连后，双方如何核对回执、消解冲突并避免重复执行物理动作？</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <section class="agent-panel" id="networks" aria-labelledby="agent-networks">
     <div class="section-heading">
       <div><p>WIRELESS NETWORKS</p><h2 id="agent-networks">节点如何连接，任务由谁分配</h2></div>
     </div>
@@ -101,11 +116,11 @@ nav_parent: /research/
     </div>
   </section>
 
-  <section id="infrastructure" aria-labelledby="agent-infra">
+  <section class="agent-panel" id="infrastructure" aria-labelledby="agent-infra">
     <div class="section-heading">
       <div><p>COMMUNICATION-NATIVE AGENTS</p><h2 id="agent-infra">CoNA 与具身智能体基础设施</h2></div>
     </div>
-    <p class="agent-lead">CoNA（Communication-Native Agents）是面向无线互联具身智能体的基础设施。智能体节点（Agent Node）自主选择行动，也可以向队友开放部分能力。其他设备只需提供拍照、测距等接口，就能作为物理工具（Callable Physical Tool）被调用。</p>
+    <p class="agent-lead">CoNA（Communication-Native Agents）是面向无线互联具身智能体的基础设施。智能体节点（Agent Node）自主选择行动，也可以向队友开放部分能力。其他设备只需提供拍照、测距等接口，就能作为物理工具（Callable Physical Tool）被调用。例如，机器人可以请路侧摄像头拍摄视野以外的路口。</p>
     <div class="agent-projects">
       <article>
         <h3><a href="{{ conah }}">CoNAH <span aria-hidden="true">↗</span></a></h3>
@@ -118,7 +133,7 @@ nav_parent: /research/
         <a href="https://github.com/SANIS-HITSZ/LAESim">平台源码与示例 →</a>
       </article>
     </div>
-    <details class="agent-detail" open>
+    <details class="agent-detail">
       <summary>从工具调用到任务完成，系统如何分层？</summary>
       <dl class="agent-rows">
         <div><dt>通用机制 · Harness</dt><dd>AgentSession 组织 Planner 与 Toolkit。通信模块用 Envelope 描述消息，用 CommEndpoint 收发消息。HarnessRuntime 记录工具调用、观测和回执，保留后续审计所需的证据。</dd></div>
@@ -128,7 +143,7 @@ nav_parent: /research/
     </details>
   </section>
 
-  <section id="platforms" aria-labelledby="agent-platforms">
+  <section class="agent-panel" id="platforms" aria-labelledby="agent-platforms">
     <div class="section-heading">
       <div><p>SIMULATION &amp; EXPERIMENTS</p><h2 id="agent-platforms">从可控信道到实物验证</h2></div>
     </div>
@@ -145,26 +160,15 @@ nav_parent: /research/
     </details>
   </section>
 
-  <section id="cases" aria-labelledby="agent-cases">
-    <div class="section-heading">
-      <div><p>USE CASES</p><h2 id="agent-cases">多机器人搜索与无人机巡检</h2></div>
-    </div>
-    <div class="agent-projects">
-      <article>
-        <h3>GridWorld · 双机器人搜索</h3>
-        <p>两台机器人各自先看到队友的目标。仅改变信道条件，观察它们能否交换目标位置、少走弯路。这个小规模实验也用于检查各节点的消息记录与执行回执。</p>
-        <a href="{{ docs }}/get_started/quickstart.rst">复现双机器人实验 →</a>
-      </article>
-      <article>
-        <h3>HM3D-M³ · 室内协同导航</h3>
-        <p>多台机器人在三维房间中寻找不同目标。机器人如何把队友给出的目标位置投影到本地地图？当信息迟到或缺失时，团队如何调整分工，减少重复探索？</p>
-        <a href="{{ docs }}/platforms/hm3d_m3.rst">查看导航案例 →</a>
-      </article>
-    </div>
-    <article class="agent-demo" aria-labelledby="demo-title">
-      <p class="agent-label">LAESim × CoNAH</p>
-      <h3 id="demo-title">城市火情巡检中的断联恢复</h3>
-      <p>无人机在建筑背面发现疑似火情，边缘智能体需要图像才能核验。下面四个时刻来自一次单独录制的仿真演示。选择时间点，可以查看无人机在链路变化时采取的行动。</p>
+  <section class="agent-panel" id="cases" aria-labelledby="agent-cases">
+    <div class="agent-demo">
+      <div>
+        <p class="agent-label">LAESim × CoNAH</p>
+        <h2 id="agent-cases">城市巡检中的断联恢复</h2>
+        <p>无人机在建筑背面发现疑似火情。它保存局部图像，根据历史链路记录飞回有信号的位置，再把图像传给边缘智能体核验。</p>
+        <p>选择时间点查看这次仿真演示，点击画面可看原图。</p>
+        <p><a href="#evaluation">查看巡检实验结果 →</a></p>
+      </div>
       <fieldset class="agent-frames">
         <legend>巡检演示时间点</legend>
         <input type="radio" name="inspection" id="frame-search" checked>
@@ -192,31 +196,42 @@ nav_parent: /research/
           <figcaption>无人机结合边缘回执和多视角定位证据，确认观测位置并提交结果。任务是否成功仍由独立评估器判定。</figcaption>
         </figure>
       </fieldset>
-    </article>
+    </div>
 
-    <details class="agent-detail" open>
-      <summary>城市巡检仿真结果 · 8 组配置，共 40 轮</summary>
-      <p>每组使用 5 个随机种子。下表选取同一建筑背面场景的 4 组结果。上行量与航程为每轮均值。独立评估器还要检查定位误差、观测位置和安全条件。</p>
-      <div class="agent-results" role="region" aria-label="巡检实验对照表，可横向滚动" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">仿真信道</th><th scope="col">方法</th><th scope="col">成功轮次</th><th scope="col">上行量</th><th scope="col">航程</th></tr></thead>
-          <tbody>
-            <tr><td>非视距限速</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>4.76 KiB</td><td>126.6 m</td></tr>
-            <tr><td>非视距限速</td><th scope="row">固定全帧传输</th><td>0 / 5</td><td>550.65 KiB</td><td>205.9 m</td></tr>
-            <tr><td>非视距中断</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>17.42 KiB</td><td>229.4 m</td></tr>
-            <tr><td>非视距中断</td><th scope="row">移除 WorldGraph</th><td>0 / 5</td><td>47.92 KiB</td><td>557.3 m</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>在这些小样本仿真中，按链路条件选择图像载荷减少了限速时的上行量。断联时，保留链路历史的完整方法平均航程更短。结果只对应上述配置，实际无线电链路仍需独立验证。</p>
-      <p><a href="{{ docs }}/benchmarks/urban_fire.rst">实验设置与复现步骤 →</a>　<a href="{{ conah }}/blob/main/docs/benchmark_data/urban_fire_results.csv">完整数据表 →</a></p>
-    </details>
+    <h2 class="agent-secondary">多机器人协作</h2>
+    <div class="agent-projects">
+      <article>
+        <h3>GridWorld · 双机器人搜索</h3>
+        <p>两台机器人各自先看到队友的目标。仅改变信道条件，观察它们能否交换目标位置、少走弯路。这个小规模实验也用于检查各节点的消息记录与执行回执。</p>
+        <a href="{{ docs }}/get_started/quickstart.rst">复现双机器人实验 →</a>
+      </article>
+      <article>
+        <h3>HM3D-M³ · 室内协同导航</h3>
+        <p>多台机器人在三维房间中寻找不同目标。机器人如何把队友给出的目标位置投影到本地地图？当信息迟到或缺失时，团队如何调整分工，减少重复探索？</p>
+        <a href="{{ docs }}/platforms/hm3d_m3.rst">查看导航案例 →</a>
+      </article>
+    </div>
   </section>
 
-  <section id="evaluation" aria-labelledby="agent-evaluation">
-    <div class="section-heading">
-      <div><p>BENCHMARKS &amp; REPRODUCIBILITY</p><h2 id="agent-evaluation">如何评估无线网络中的协作</h2></div>
+  <section class="agent-panel" id="evaluation" aria-labelledby="agent-evaluation">
+    <p class="agent-label">URBAN FIRE INSPECTION</p>
+    <h2 id="agent-evaluation">城市巡检仿真结果</h2>
+    <p>实验共 8 组配置、40 轮，每组使用 5 个随机种子。下表选取同一建筑背面场景的 4 组结果。上行量与航程为每轮均值。独立评估器还要检查定位误差、观测位置和安全条件。</p>
+    <div class="agent-results" role="region" aria-label="巡检实验对照表">
+      <table>
+        <thead><tr><th scope="col">仿真信道</th><th scope="col">方法</th><th scope="col">成功轮次</th><th scope="col">上行量</th><th scope="col">航程</th></tr></thead>
+        <tbody>
+          <tr><td>非视距限速</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>4.76 KiB</td><td>126.6 m</td></tr>
+          <tr><td>非视距限速</td><th scope="row">固定全帧传输</th><td>0 / 5</td><td>550.65 KiB</td><td>205.9 m</td></tr>
+          <tr><td>非视距中断</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>17.42 KiB</td><td>229.4 m</td></tr>
+          <tr><td>非视距中断</td><th scope="row">移除 WorldGraph</th><td>0 / 5</td><td>47.92 KiB</td><td>557.3 m</td></tr>
+        </tbody>
+      </table>
     </div>
+    <p>在这些小样本仿真中，按链路条件选择图像载荷减少了限速时的上行量。断联时，保留链路历史的完整方法平均航程更短。结果只对应上述配置，实际无线电链路仍需独立验证。</p>
+    <p><a href="{{ docs }}/benchmarks/urban_fire.rst">实验设置与复现步骤 →</a>　<a href="{{ conah }}/blob/main/docs/benchmark_data/urban_fire_results.csv">完整数据表 →</a></p>
+
+    <h2 class="agent-secondary">如何评估无线网络中的协作</h2>
     <p class="agent-lead"><strong>CoNA-Bench 正在规划中。</strong>现有案例各自定义任务和成功条件。我们希望在保留原任务评价标准的基础上，增加可复现的信道条件和通信预算，研究相同模型与任务下不同协作机制的表现。</p>
     <dl class="agent-rows">
       <div><dt>任务表现</dt><dd>报告团队成功率、完成时间、路径效率、重复搜索与人工介入次数。导航、定位和巡检分别采用与任务相符的成功条件。</dd></div>
@@ -228,7 +243,7 @@ nav_parent: /research/
   </section>
 
   {% if papers.size > 0 %}
-  <section id="publications" aria-labelledby="agent-papers">
+  <section class="agent-panel" id="publications" aria-labelledby="agent-papers">
     <div class="section-heading">
       <div><p>PUBLICATIONS</p><h2 id="agent-papers">相关论文</h2></div>
     </div>
@@ -238,6 +253,7 @@ nav_parent: /research/
 
   <div class="agent-end">
     <a href="{{ base_path }}/research/#agents">← 全部研究方向</a>
-    <a href="#overview">回到概览 ↑</a>
+    <a href="#agent-top">回到顶部 ↑</a>
   </div>
 </div>
+<script src="{{ base_path }}/assets/js/agent-hub.js" defer></script>

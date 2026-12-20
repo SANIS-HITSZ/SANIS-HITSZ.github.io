@@ -26,12 +26,16 @@ layout: compress
       </details>
     </header>
     <main>
-      <section class="page-intro">
-        <p class="page-intro__kicker">{{ page.kicker | default: "SANIS LAB" }}</p>
-        <h1>{% if page.nav_parent %}{{ page.title | replace_first: "与", "<wbr>与" }}{% else %}{{ page.title }}{% endif %}</h1>
-        {% if page.subtitle %}<p>{{ page.subtitle }}</p>{% endif %}
-      </section>
-      <div class="page-content">{{ content }}</div>
+      {% if page.research_feature %}
+        {{ content }}
+      {% else %}
+        <section class="page-intro">
+          <p class="page-intro__kicker">{{ page.kicker | default: "SANIS LAB" }}</p>
+          <h1>{% if page.nav_parent %}{{ page.title | replace_first: "与", "<wbr>与" }}{% else %}{{ page.title }}{% endif %}</h1>
+          {% if page.subtitle %}<p>{{ page.subtitle }}</p>{% endif %}
+        </section>
+        <div class="page-content">{{ content }}</div>
+      {% endif %}
     </main>
     {% include lab-footer.html %}
   </body>
