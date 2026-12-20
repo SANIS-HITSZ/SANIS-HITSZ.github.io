@@ -1,0 +1,94 @@
+---
+layout: lab
+title: "研究规划"
+kicker: "RESEARCH ROADMAP"
+subtitle: "当无线网络连接起大规模物理智能体，通信条件将如何改变它们的决策与协作？"
+permalink: /roadmap/
+---
+{% include base_path %}
+
+<section class="roadmap-intro" aria-labelledby="roadmap-focus">
+  <div>
+    <p class="roadmap-label">WIRELESS NETWORKS OF PHYSICAL AGENTS</p>
+    <h2 id="roadmap-focus">无线互联的物理智能体</h2>
+    <p>地面机器人在楼后发现异常，受遮挡的无线链路已难以传回完整图像。它应该先发送目标坐标，等待信号恢复，还是请附近的无人机中继图像？这取决于链路质量，也取决于队友需要什么信息、任务还能等多久。</p>
+    <p>随着更多机器人、无人机和基站接入大模型，它们可以自主决策，也能调用路侧摄像头等未接入大模型的设备。我们希望理解，当节点数量增加、连接不断变化时，哪些信息值得传，哪些任务可以交给队友。</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 480 260" role="img" aria-labelledby="relay-title relay-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="relay-title">无人机中继示意图</title>
+      <desc id="relay-desc">建筑遮挡了地面机器人到基站的直连链路。无人机在建筑上方，为两端提供一条可选路径。</desc>
+      <defs>
+        <pattern id="windows" width="16" height="18" patternUnits="userSpaceOnUse">
+          <rect x="3" y="4" width="8" height="9" fill="#c6d6e0"/>
+        </pattern>
+      </defs>
+      <path d="M28 207H452" stroke="#b6cdda" stroke-width="1.5"/>
+      <path d="M185 207v-85h57v85m-4 0V98h51v109" fill="#dae6ed"/>
+      <path d="M194 207v-79h40v79m10 0V104h38v103" fill="url(#windows)"/>
+      <g fill="none" stroke-linecap="round" stroke-width="3">
+        <path d="M91 148 200 66M280 66 399 125" stroke="#008480" stroke-dasharray="7 7"/>
+        <path d="M93 170H169M305 170H383" stroke="#c78725" stroke-dasharray="4 6"/>
+        <path d="m169 164 12 12m0-12-12 12m118-12 12 12m0-12-12 12" stroke="#b57109"/>
+      </g>
+      <g stroke="#0d5d87" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M217 61h46l-4 11h-38z" fill="#fff"/>
+        <path d="m218 63-15-9v-6m59 15 15-9v-6M188 47h30m44 0h30m-65 25-5 8m31-8 5 8"/>
+        <circle cx="240" cy="75" r="3" fill="#0d5d87"/>
+        <path d="m46 193 5-16h42l5 16zM65 177v-13h14v13m-6-13v-8m-8 0h16" fill="#fff"/>
+        <circle cx="58" cy="199" r="7" fill="#fff"/><circle cx="86" cy="199" r="7" fill="#fff"/>
+        <path d="m389 206 18-68 18 68m-30-19h24m-20-18h16m-24 37 24-37m8 37-24-37"/>
+        <circle cx="407" cy="136" r="4" fill="#0d5d87"/>
+        <path d="M397 126q-10 10 0 20m20-20q10 10 0 20m-27-27q-17 17 0 34m34-34q17 17 0 34"/>
+      </g>
+      <g font-size="15" text-anchor="middle" fill="#25485e" font-weight="600">
+        <text x="240" y="29" fill="#006f70">无人机中继</text>
+        <text x="72" y="236">地面机器人</text>
+        <text x="237" y="236" fill="#915a08">建筑遮挡</text>
+        <text x="407" y="236">基站</text>
+      </g>
+    </svg>
+    <figcaption>研究场景示意 · 直连受阻时，可经空中节点转发消息。</figcaption>
+  </figure>
+</section>
+
+<section class="roadmap-steps" aria-labelledby="roadmap-path">
+  <div class="section-heading">
+    <div><p>RESEARCH PLAN</p><h2 id="roadmap-path">从单个节点到多机协作</h2></div>
+    <a href="{{ base_path }}/research/#uav">查看相关研究案例</a>
+  </div>
+  <ol>
+    <li>
+      <h3>单个节点如何决定发送什么？</h3>
+      <p>将带宽、时延和丢包纳入 Agent Harness 的决策过程。以巡检为例，在相同通信预算下比较发送坐标、局部图像和完整画面，观察哪些信息能帮助接收方更快、更准确地判断目标。</p>
+    </li>
+    <li>
+      <h3>网络变化时，任务由谁继续？</h3>
+      <p>从多机器人协同搜索出发，对比基站接入、无接入点自组网和混合组网。分别改变网络连接和任务分工，研究何时应中继消息、委托队友或在本地继续执行，以及重连后如何避免重复作业。</p>
+    </li>
+    <li>
+      <h3>仿真中的结论能否在真机上复现？</h3>
+      <p>先在可重复的仿真场景中改变遮挡、节点数量和断联时长，再逐步接入机载计算设备和软件无线电。分别记录消息送达、动作执行和任务完成情况，比较相同策略在仿真与实测中的差异。</p>
+    </li>
+  </ol>
+</section>
+
+<section class="roadmap-projects" aria-labelledby="roadmap-projects">
+  <div class="section-heading">
+    <div><p>PROJECTS &amp; EVALUATION</p><h2 id="roadmap-projects">研究平台与评测</h2></div>
+  </div>
+  <div class="roadmap-tools">
+    <div>
+      <h3><a href="https://github.com/ppppyq/CoNAH">CoNAH <span aria-hidden="true">↗</span></a></h3>
+      <p>CoNA（Communication-Native Agents）项目中的 Agent Harness，负责组织感知、规划、工具调用与跨节点通信。</p>
+    </div>
+    <div>
+      <h3><a href="https://sanis-hitsz.github.io/LAESim/">LAESim <span aria-hidden="true">↗</span></a></h3>
+      <p>空天地海多载具仿真平台，用于研究运动、环境遮挡与无线链路的相互影响。</p>
+    </div>
+    <div>
+      <h3>CoNA-Bench <small>规划中</small></h3>
+      <p>拟在统一的任务和网络条件下，比较任务成功率、完成时间与通信开销。</p>
+    </div>
+  </div>
+</section>

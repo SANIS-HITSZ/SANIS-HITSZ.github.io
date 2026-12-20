@@ -10,6 +10,7 @@
 | 新闻动态 | `_pages/news.md` | 如有配图，放入 `assets/images/` |
 | 人员构成 | `_pages/architecture.md` | 成员头像放入 `assets/images/authors/` |
 | 研究方向、案例视频、最新文章 | `_pages/research.html`、`_data/articles.yml` | 方向背景放入 `assets/images/research/` |
+| 研究规划、验证步骤与相关项目 | `_pages/roadmap.html` | 无 |
 | 开放资源、数据集、代码与平台 | `_pages/datasets.md` | 下载文件放入 `files/` |
 | 近期成果 | `_pages/achievements.md` | 成果图放入 `assets/images/diagrams/` 或相关子目录 |
 | 导航栏名称与顺序 | `_data/navigation.yml` | 无 |

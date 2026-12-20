@@ -18,7 +18,10 @@ main:
     url: /architecture/
 
   - title: "研究方向"
-    url: /research/    
+    url: /research/
+
+  - title: "研究规划"
+    url: /roadmap/
 
   - title: "近期成果"
     url: /achievements/
