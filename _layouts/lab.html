@@ -13,14 +13,14 @@ layout: compress
       </a>
       <nav class="lab-nav" aria-label="主导航">
         {% for link in site.data.navigation.main %}
-          <a href="{{ base_path }}{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          <a href="{{ base_path }}{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% elsif page.nav_parent == link.url %} aria-current="location"{% endif %}>{{ link.title }}</a>
         {% endfor %}
       </nav>
       <details class="lab-menu">
         <summary aria-label="打开导航菜单"><i></i><i></i><i></i></summary>
         <nav aria-label="移动端主导航">
           {% for link in site.data.navigation.main %}
-            <a href="{{ base_path }}{{ link.url }}">{{ link.title }}</a>
+            <a href="{{ base_path }}{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% elsif page.nav_parent == link.url %} aria-current="location"{% endif %}>{{ link.title }}</a>
           {% endfor %}
         </nav>
       </details>
@@ -28,7 +28,7 @@ layout: compress
     <main>
       <section class="page-intro">
         <p class="page-intro__kicker">{{ page.kicker | default: "SANIS LAB" }}</p>
-        <h1>{{ page.title }}</h1>
+        <h1>{% if page.nav_parent %}{{ page.title | replace_first: "与", "<wbr>与" }}{% else %}{{ page.title }}{% endif %}</h1>
         {% if page.subtitle %}<p>{{ page.subtitle }}</p>{% endif %}
       </section>
       <div class="page-content">{{ content }}</div>

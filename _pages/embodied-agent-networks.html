@@ -1,0 +1,65 @@
+---
+layout: lab
+title: "具身智能体网络与基础设施"
+kicker: "EMBODIED AGENT NETWORKS AND INFRASTRUCTURE"
+subtitle: "面向大规模无线互联的具身智能体，研究协同决策与跨节点交互的基础设施。"
+permalink: /research/embodied-agent-networks/
+nav_parent: /research/
+---
+{% include base_path %}
+
+<section class="agent-intro" aria-labelledby="agent-focus">
+  <div>
+    <a class="agent-back" href="{{ base_path }}/research/#agents">← 返回研究方向</a>
+    <h2 id="agent-focus">当无线链路受到遮挡</h2>
+    <p>地面机器人在楼后发现异常，却无法把完整图像传回基站。此时，传送目标坐标够不够？附近的无人机应该转发图像，还是飞到另一侧直接观察？通信条件改变了智能体能看到什么，也改变了它们如何分工。</p>
+    <p>在这样的网络中，机器人、无人机和基站可以接入大模型，根据本地观测自主决策。未直接接入模型的设备也能提供可调用的能力。例如，无人机可以请求路侧摄像头拍摄一张图像，补足自己的视野。</p>
+  </div>
+  <img src="{{ base_path }}/assets/images/research/embodied-networks.webp" width="1008" height="878" alt="无人机、地面机器人、基站、摄像头与卫星通过无线链路互联的场景示意图">
+</section>
+
+<section class="research-section agent-topics" aria-labelledby="agent-topics">
+  <div class="section-heading">
+    <div><p>RESEARCH TOPICS</p><h2 id="agent-topics">核心研究问题</h2></div>
+  </div>
+  <ul>
+    <li>
+      <h3>通信感知的智能体决策</h3>
+      <p>带宽有限时，如何在目标坐标、局部图像和完整观测之间选择？我们研究智能体如何结合链路状态、信息时效与任务需求，决定共享什么、何时发送。</p>
+    </li>
+    <li>
+      <h3>动态网络中的多智能体协作</h3>
+      <p>当节点移动、链路中断或邻居发生变化时，研究基站接入、自组网和混合组网中的消息中继与任务委托，探索如何在断联时保持本地自主性，重连后协调各节点的行动。</p>
+    </li>
+    <li>
+      <h3>异构节点的互联与评测</h3>
+      <p>研究不同载具和传感器如何描述自身能力、响应跨节点调用并返回执行结果。结合仿真与实物实验，分别考察消息是否送达、设备是否执行动作，以及整个团队是否完成任务。</p>
+    </li>
+  </ul>
+</section>
+
+<section class="research-section" aria-labelledby="agent-projects">
+  <div class="section-heading">
+    <div><p>OPEN SOURCE</p><h2 id="agent-projects">开源平台</h2></div>
+  </div>
+  <div class="agent-projects">
+    <article>
+      <h3><a href="https://github.com/ppppyq/CoNAH">CoNAH <span aria-hidden="true">↗</span></a></h3>
+      <p>CoNA（Communication-Native Agents）的 Agent Harness。智能体在感知、规划和调用工具的过程中，可以查询链路状态、交换消息并记录执行回执。</p>
+    </article>
+    <article>
+      <h3><a href="https://sanis-hitsz.github.io/LAESim/">LAESim <span aria-hidden="true">↗</span></a></h3>
+      <p>面向空天地海协同研究的多载具仿真平台。通过模拟载具运动、传感器观测和无线链路，研究环境遮挡与网络变化如何影响多机协作。</p>
+    </article>
+  </div>
+</section>
+
+{% assign papers = site.data.articles.articles | where: "direction", "agents" %}
+{% if papers.size > 0 %}
+<section class="research-section" aria-labelledby="agent-papers">
+  <div class="section-heading">
+    <div><p>PUBLICATIONS</p><h2 id="agent-papers">相关论文</h2></div>
+  </div>
+  {% include article-list.html articles=papers %}
+</section>
+{% endif %}

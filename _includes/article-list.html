@@ -1,0 +1,8 @@
+<ul class="article-list">
+  {% for article in include.articles %}
+    <li data-article data-direction="{{ article.direction }}" data-year="{{ article.year }}" data-type="{{ article.type }}">
+      <div><p>{{ article.type | capitalize }} · {{ article.year }}</p><h3>{% if article.url %}<a href="{{ article.url }}" target="_blank" rel="noopener">{{ article.title }}</a>{% else %}{{ article.title }}{% endif %}</h3><p>{{ article.authors }}</p></div>
+      <strong>{{ article.venue }}</strong>
+    </li>
+  {% endfor %}
+</ul>
