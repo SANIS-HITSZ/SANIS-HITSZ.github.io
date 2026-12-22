@@ -51,7 +51,8 @@
   background: #fff;
   border-block: 1px solid var(--line);
   display: flex;
-  gap: clamp(1rem, 4vw, 3.6rem);
+  justify-content: space-between;
+  .agent-short { display: none; }
   padding: 0 var(--gutter);
   position: sticky;
   top: 0;
@@ -104,6 +105,15 @@
 .agent-projects { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .agent-projects article { border-top: 3px solid var(--teal); padding-top: 1.25rem; }
 .agent-projects article > a { display: inline-block; margin-top: 1rem; font-size: 0.95rem; }
+.agent-devices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  article { border-top: 2px solid var(--teal); padding-top: 1.5rem; }
+  svg { display: block; width: 2.6rem; height: 2.6rem; margin-bottom: 1rem; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .agent-device-name { margin-top: 0.2rem; font-weight: 700; color: var(--blue); }
+}
+#products .agent-projects { margin-top: 2rem; }
 .agent-modes { display: grid; gap: 2rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .agent-modes img { background: var(--mist); display: block; height: 9rem; margin-bottom: 1.25rem; object-fit: contain; padding: 1.25rem; width: 100%; }
 .agent-contrast { border-left: 3px solid var(--teal); margin-top: 2.25rem; padding-left: 1.5rem; }
@@ -148,12 +158,14 @@
   .agent-hub { --gutter: 5vw; }
   .agent-demo { grid-template-columns: 1fr; gap: 1.5rem; }
   .agent-intro .agent-subtitle + p { font-size: 1rem; }
-  .agent-modes { gap: 1.5rem; grid-template-columns: 1fr; }
+  .agent-devices, .agent-modes { gap: 1.5rem; grid-template-columns: 1fr; }
+  .agent-devices article { padding-top: 1rem; }
+  .agent-devices svg { float: left; margin: 0.5rem 1rem 0 0; }
   .agent-modes img { height: 8rem; padding: 1rem; }
   .agent-highlight { grid-template-columns: 42% 54%; gap: 4%; }
   .agent-preview { aspect-ratio: 1.5; }
   .agent-preview img { top: -20%; }
-  .agent-index { justify-content: space-between; gap: 0; }
+
 }
 @media (max-width: 760px) {
   .agent-hub { --gutter: max(1.1rem, 5vw); }
@@ -190,8 +202,9 @@
     td:nth-child(5)::before { content: "航程"; }
   }
 }
-@media (max-width: 580px) {
+@media (max-width: 740px) {
   .agent-index a span { display: none; }
+  .agent-index .agent-short { display: inline; }
   .agent-index a { font-size: clamp(0.8rem, 3.7vw, 0.94rem); }
 }
 @media print {

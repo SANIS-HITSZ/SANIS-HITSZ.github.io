@@ -11,6 +11,7 @@
 | 人员构成 | `_pages/architecture.md` | 成员头像放入 `assets/images/authors/` |
 | 研究方向、案例视频、最新文章 | `_pages/research.html`、`_data/articles.yml` | 方向背景放入 `assets/images/research/` |
 | 具身智能体网络与基础设施 | `_pages/embodied-agent-networks.html` | `assets/images/research/embodied-networks.webp` |
+| 具身智能体专题的产品目录 | `_data/agent_products.yml` | 每项链接到公开的产品详情或咨询页面 |
 | 开放资源、数据集、代码与平台 | `_pages/datasets.md` | 下载文件放入 `files/` |
 | 近期成果 | `_pages/achievements.md` | 成果图放入 `assets/images/diagrams/` 或相关子目录 |
 | 导航栏名称与顺序 | `_data/navigation.yml` | 无 |
@@ -61,6 +62,21 @@ Bilibili 视频使用 iframe，并保留 `autoplay=0`；本地 MP4 放入 `_page
 - `assets/images/research/isac.png`
 - `assets/images/research/uav-mas.png`
 - `assets/images/research/wireless-vitals.png`
+
+## 硬件平台与产品目录
+
+研究设备和实验用途在专题页的 `#hardware` 中维护。产品目录单独读取 `_data/agent_products.yml`，不从研究设备自动生成。首次添加产品时，将 `items: []` 改成以下结构。产品名称、用途及链接确认可以对外公开后，再把 `published` 改为 `true`。
+
+```yaml
+items:
+  - name: "产品名称或型号"
+    summary: "适用场景和交付内容"
+    url: "https://example.org/product"
+    link_text: "产品详情"
+    published: false
+```
+
+有已发布条目时，专题导航和硬件平台页会显示通往 `#products` 的入口。移除全部条目或全部设为 `false` 后入口自动隐藏。仓库公开，未发布条目的源文件仍可见，请勿写入内部报价或非公开联系方式。
 
 ## 开放资源
 

@@ -9,6 +9,7 @@ nav_parent: /research/
 ---
 {% include base_path %}
 {% assign papers = site.data.articles.articles | where: "direction", "agents" %}
+{% assign products = site.data.agent_products.items | where: "published", true %}
 {% assign figures = "/assets/images/research/agents/" | relative_url %}
 {% assign conah = "https://github.com/ppppyq/CoNAH" %}
 {% assign docs = conah | append: "/blob/main/docs/source-zh/rst_source" %}
@@ -31,10 +32,12 @@ nav_parent: /research/
   <nav class="agent-index" aria-label="本研究方向的页面目录">
     <a href="#overview"><span>研究</span>概览</a>
     <a href="#networks"><span>无线</span>组网</a>
-    <a href="#infrastructure">基础设施</a>
-    <a href="#platforms"><span>实验</span>平台</a>
+    <a href="#infrastructure">软件<span>框架</span></a>
+    <a href="#hardware">硬件<span>平台</span></a>
+    <a href="#platforms">仿真器</a>
+    <a href="#evaluation"><span lang="en">Benchmarks</span><span class="agent-short">评测</span></a>
     <a href="#cases"><span>应用</span>案例</a>
-    <a href="#evaluation"><span>基准</span>评测</a>
+    {% if products.size > 0 %}<a href="#products">产品<span>目录</span></a>{% endif %}
     {% if papers.size > 0 %}<a href="#publications"><span>相关</span>论文</a>{% endif %}
   </nav>
 
@@ -118,7 +121,7 @@ nav_parent: /research/
 
   <section class="agent-panel" id="infrastructure" aria-labelledby="agent-infra">
     <div class="section-heading">
-      <div><p>COMMUNICATION-NATIVE AGENTS</p><h2 id="agent-infra">CoNA 与具身智能体基础设施</h2></div>
+      <div><p>SOFTWARE</p><h2 id="agent-infra">CoNAH 与智能体软件架构</h2></div>
     </div>
     <p class="agent-lead">CoNA（Communication-Native Agents）是面向无线互联具身智能体的基础设施。智能体节点（Agent Node）自主选择行动，也可以向队友开放部分能力。其他设备只需提供拍照、测距等接口，就能作为物理工具（Callable Physical Tool）被调用。例如，机器人可以请路侧摄像头拍摄视野以外的路口。</p>
     <div class="agent-projects">
@@ -128,9 +131,9 @@ nav_parent: /research/
         <a href="{{ docs }}/communication/tools_and_envelope.rst">通信工具与消息格式 →</a>
       </article>
       <article>
-        <h3><a href="https://sanis-hitsz.github.io/LAESim/">LAESim <span aria-hidden="true">↗</span></a></h3>
-        <p>独立的空天地海多载具仿真平台，提供载具运动、传感器观测和无线信道仿真。智能体选择航线后，场景中的位置和遮挡随之变化，下一次决策又会收到新的链路观测。</p>
-        <a href="https://github.com/SANIS-HITSZ/LAESim">平台源码与示例 →</a>
+        <h3>平台接入与任务开发</h3>
+        <p>平台模块连接相机、无线电和载具控制器。任务模块定义如何搜索、分配目标和确认结果。同一套通信接口可用于<a href="#platforms">仿真器</a>和<a href="#hardware">硬件平台</a>，便于对照实验。</p>
+        <a href="{{ docs }}/development/add_platform.rst">接入机器人平台 →</a>
       </article>
     </div>
     <details class="agent-detail">
@@ -143,21 +146,94 @@ nav_parent: /research/
     </details>
   </section>
 
+  <section class="agent-panel" id="hardware" aria-labelledby="agent-hardware">
+    <p class="agent-label">HARDWARE</p>
+    <h2 id="agent-hardware">具身智能体硬件平台</h2>
+    <p class="agent-lead">无人机巡检时，传感器采集观测，机载计算机处理数据，无线电把关键线索传给队友。我们研究每个环节如何影响协作。</p>
+    <div class="agent-devices">
+      <article>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M5 34h38v10H5zM14 39h10M35 39h3M24 34V18"/>
+          <circle cx="24" cy="15" r="3"/>
+          <path d="M17 8a10 10 0 0 0 0 14M31 8a10 10 0 0 1 0 14M13 4a16 16 0 0 0 0 22M35 4a16 16 0 0 1 0 22"/>
+        </svg>
+        <h3>无线通信</h3>
+        <p class="agent-device-name">USRP 软件无线电</p>
+        <p>楼体遮挡后，消息还能送达吗？让两个节点通过无线电收发消息，记录信号质量、丢包和消息到达时间，与软件信道的结果对照。</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="9" y="9" width="30" height="30" rx="3"/>
+          <path d="M16 16h16v16H16zM16 4v5m8-5v5m8-5v5M16 39v5m8-5v5m8-5v5M4 16h5m-5 8h5m-5 8h5M39 16h5m-5 8h5m-5 8h5"/>
+        </svg>
+        <h3>机载计算</h3>
+        <p class="agent-device-name">Jetson 边缘计算平台</p>
+        <p>断联后，机载计算机能独立完成哪些决策？硬件在环（HIL）实验可让同一台设备处理仿真图像和真实相机观测，比较推理时延与资源占用。</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <ellipse cx="24" cy="14" rx="15" ry="5"/>
+          <path d="M9 14v20c0 7 30 7 30 0V14M9 27c0 7 30 7 30 0M15 23v3m5-2v3m5-2v2M4 18l-2-2m2 7H1m43 0h3m-3-5 2-2"/>
+        </svg>
+        <h3>感知与飞行</h3>
+        <p class="agent-device-name">Livox Mid-360 激光雷达</p>
+        <p>无人机绕开障碍物时，怎样兼顾通信覆盖？利用激光雷达点云构建局部地图，结合飞行轨迹与链路记录，分析绕行距离和断联时间。</p>
+      </article>
+    </div>
+    <div class="agent-links">
+      <a href="{{ docs }}/platforms/real_world.rst">USRP 接入设计 →</a>
+      <a href="#platforms">查看仿真环境 →</a>
+      {% if products.size > 0 %}<a href="#products">查看产品目录 →</a>{% endif %}
+    </div>
+  </section>
+
   <section class="agent-panel" id="platforms" aria-labelledby="agent-platforms">
     <div class="section-heading">
-      <div><p>SIMULATION &amp; EXPERIMENTS</p><h2 id="agent-platforms">从可控信道到实物验证</h2></div>
+      <div><p>SIMULATORS</p><h2 id="agent-platforms">物理环境与无线网络仿真</h2></div>
     </div>
-    <p class="agent-lead">实验需要分别说明载具、传感器、计算设备和无线链路的来源。同一台机载计算机可以接收仿真图像，也可以接入真实相机。两种配置检验的问题不同。</p>
+    <p class="agent-lead"><a href="https://sanis-hitsz.github.io/LAESim/">LAESim ↗</a> 是独立的空天地海多载具仿真平台。智能体选择航线后，场景中的位置和遮挡随之变化，下一次决策又会收到新的链路观测。</p>
     <dl class="agent-rows">
       <div><dt>软件与任务环境</dt><dd>GridWorld 用于检查消息传递与任务分工。HM3D-M³ 将问题带入三维室内导航。固定场景与策略，切换理想、限速、丢包和完全断联信道，可以观察线索缺失对行动的影响。</dd></div>
       <div><dt>物理与网络联合仿真</dt><dd>LAESim 支持无人机、地面车辆、水面舰船与卫星场景。Sionna RT 可生成与空间位置相关的无线传播地图，ns-3 可用于分组级网络仿真。前者关注信号能否覆盖，后者关注数据如何传输。</dd></div>
       <div><dt>无人机自主飞行</dt><dd>单机闭环研究结合 ROS 2、PX4 SITL、Livox Mid-360 激光雷达观测与 EGO-Planner，考察高层任务指令如何转化为局部可行轨迹。多机协作还需考虑绕障和保持通信覆盖之间的权衡。</dd></div>
-      <div><dt>边缘计算与软件无线电</dt><dd>硬件在环（HIL）研究关注 Jetson 等机载计算设备上的推理时延与资源占用。USRP 软件无线电用于研究真实射频链路中的多径、遮挡与丢包。测试时区分软件回环、网络转发与实际射频收发。</dd></div>
     </dl>
+    <div class="agent-links">
+      <a href="https://github.com/SANIS-HITSZ/LAESim">LAESim 源码与示例 ↗</a>
+      <a href="#hardware">查看硬件平台 →</a>
+    </div>
     <details class="agent-detail">
       <summary>远海、卫星与月面任务中的连接窗口</summary>
       <p>在远海巡测中，水面载具何时应该等待岸站覆盖，何时值得请求空中中继？在地月通信中，月球车如何利用轨道卫星的可见窗口，优先回传关键观测，并在长传播时延和周期性断联下独立工作？这些是面向远期应用的研究问题。</p>
     </details>
+  </section>
+
+  <section class="agent-panel" id="evaluation" aria-labelledby="agent-evaluation">
+    <p class="agent-label">BENCHMARKS</p>
+    <h2 id="agent-evaluation">城市巡检仿真结果</h2>
+    <p>实验共 8 组配置、40 轮，每组使用 5 个随机种子。下表选取同一建筑背面场景的 4 组结果。上行量与航程为每轮均值。独立评估器还要检查定位误差、观测位置和安全条件。</p>
+    <div class="agent-results" role="region" aria-label="巡检实验对照表">
+      <table>
+        <thead><tr><th scope="col">仿真信道</th><th scope="col">方法</th><th scope="col">成功轮次</th><th scope="col">上行量</th><th scope="col">航程</th></tr></thead>
+        <tbody>
+          <tr><td>非视距限速</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>4.76 KiB</td><td>126.6 m</td></tr>
+          <tr><td>非视距限速</td><th scope="row">固定全帧传输</th><td>0 / 5</td><td>550.65 KiB</td><td>205.9 m</td></tr>
+          <tr><td>非视距中断</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>17.42 KiB</td><td>229.4 m</td></tr>
+          <tr><td>非视距中断</td><th scope="row">移除 WorldGraph</th><td>0 / 5</td><td>47.92 KiB</td><td>557.3 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>在这些小样本仿真中，按链路条件选择图像载荷减少了限速时的上行量。断联时，保留链路历史的完整方法平均航程更短。结果只对应上述配置，实际无线电链路仍需独立验证。</p>
+    <p><a href="{{ docs }}/benchmarks/urban_fire.rst">实验设置与复现步骤 →</a>　<a href="{{ conah }}/blob/main/docs/benchmark_data/urban_fire_results.csv">完整数据表 →</a></p>
+
+    <h2 class="agent-secondary">如何评估无线网络中的协作</h2>
+    <p class="agent-lead"><strong>CoNA-Bench 正在规划中。</strong>现有案例各自定义任务和成功条件。我们希望在保留原任务评价标准的基础上，增加可复现的信道条件和通信预算，研究相同模型与任务下不同协作机制的表现。</p>
+    <dl class="agent-rows">
+      <div><dt>任务表现</dt><dd>报告团队成功率、完成时间、路径效率、重复搜索与人工介入次数。导航、定位和巡检分别采用与任务相符的成功条件。</dd></div>
+      <div><dt>通信成本</dt><dd>分别统计请求发送、实际发送和接收的数据量，记录端到端时延、丢包和接收时距观测生成的时间，说明是否计入协议头、中继与重传。</dd></div>
+      <div><dt>执行与恢复</dt><dd>把跨节点请求、消息到达、执行回执和最终结果关联起来，检查断联持续多久、恢复花费多少时间，以及是否发生过期调用、重复动作与冲突。</dd></div>
+      <div><dt>对照与复现</dt><dd>固定任务、模型、随机种子和决策预算，对比理想信道、受限信道和断联条件。检查每个节点实际能读到的状态，避免共享内存或仿真真值绕过通信限制。</dd></div>
+    </dl>
+    <a href="{{ docs }}/benchmarks/results.rst">查看已有实验与消融结果 →</a>
   </section>
 
   <section class="agent-panel" id="cases" aria-labelledby="agent-cases">
@@ -213,34 +289,21 @@ nav_parent: /research/
     </div>
   </section>
 
-  <section class="agent-panel" id="evaluation" aria-labelledby="agent-evaluation">
-    <p class="agent-label">URBAN FIRE INSPECTION</p>
-    <h2 id="agent-evaluation">城市巡检仿真结果</h2>
-    <p>实验共 8 组配置、40 轮，每组使用 5 个随机种子。下表选取同一建筑背面场景的 4 组结果。上行量与航程为每轮均值。独立评估器还要检查定位误差、观测位置和安全条件。</p>
-    <div class="agent-results" role="region" aria-label="巡检实验对照表">
-      <table>
-        <thead><tr><th scope="col">仿真信道</th><th scope="col">方法</th><th scope="col">成功轮次</th><th scope="col">上行量</th><th scope="col">航程</th></tr></thead>
-        <tbody>
-          <tr><td>非视距限速</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>4.76 KiB</td><td>126.6 m</td></tr>
-          <tr><td>非视距限速</td><th scope="row">固定全帧传输</th><td>0 / 5</td><td>550.65 KiB</td><td>205.9 m</td></tr>
-          <tr><td>非视距中断</td><th scope="row">完整 NSAAI</th><td>5 / 5</td><td>17.42 KiB</td><td>229.4 m</td></tr>
-          <tr><td>非视距中断</td><th scope="row">移除 WorldGraph</th><td>0 / 5</td><td>47.92 KiB</td><td>557.3 m</td></tr>
-        </tbody>
-      </table>
+  {% if products.size > 0 %}
+  <section class="agent-panel" id="products" aria-labelledby="agent-products">
+    <p class="agent-label">PRODUCTS</p>
+    <h2 id="agent-products">产品目录</h2>
+    <div class="agent-projects">
+      {% for product in products %}
+      <article>
+        <h3>{{ product.name | escape }}</h3>
+        <p>{{ product.summary | escape }}</p>
+        <a href="{{ product.url | escape }}">{{ product.link_text | default: "产品详情" | escape }} →</a>
+      </article>
+      {% endfor %}
     </div>
-    <p>在这些小样本仿真中，按链路条件选择图像载荷减少了限速时的上行量。断联时，保留链路历史的完整方法平均航程更短。结果只对应上述配置，实际无线电链路仍需独立验证。</p>
-    <p><a href="{{ docs }}/benchmarks/urban_fire.rst">实验设置与复现步骤 →</a>　<a href="{{ conah }}/blob/main/docs/benchmark_data/urban_fire_results.csv">完整数据表 →</a></p>
-
-    <h2 class="agent-secondary">如何评估无线网络中的协作</h2>
-    <p class="agent-lead"><strong>CoNA-Bench 正在规划中。</strong>现有案例各自定义任务和成功条件。我们希望在保留原任务评价标准的基础上，增加可复现的信道条件和通信预算，研究相同模型与任务下不同协作机制的表现。</p>
-    <dl class="agent-rows">
-      <div><dt>任务表现</dt><dd>报告团队成功率、完成时间、路径效率、重复搜索与人工介入次数。导航、定位和巡检分别采用与任务相符的成功条件。</dd></div>
-      <div><dt>通信成本</dt><dd>分别统计请求发送、实际发送和接收的数据量，记录端到端时延、丢包和接收时距观测生成的时间，说明是否计入协议头、中继与重传。</dd></div>
-      <div><dt>执行与恢复</dt><dd>把跨节点请求、消息到达、执行回执和最终结果关联起来，检查断联持续多久、恢复花费多少时间，以及是否发生过期调用、重复动作与冲突。</dd></div>
-      <div><dt>对照与复现</dt><dd>固定任务、模型、随机种子和决策预算，对比理想信道、受限信道和断联条件。检查每个节点实际能读到的状态，避免共享内存或仿真真值绕过通信限制。</dd></div>
-    </dl>
-    <a href="{{ docs }}/benchmarks/results.rst">查看已有实验与消融结果 →</a>
   </section>
+  {% endif %}
 
   {% if papers.size > 0 %}
   <section class="agent-panel" id="publications" aria-labelledby="agent-papers">
