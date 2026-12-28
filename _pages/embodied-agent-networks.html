@@ -32,7 +32,7 @@ nav_parent: /research/
   <nav class="agent-index" aria-label="本研究方向的页面目录">
     <a href="#overview"><span>研究</span>概览</a>
     <a href="#networks"><span>无线</span>组网</a>
-    <a href="#infrastructure">软件<span>框架</span></a>
+    <a href="#harness" lang="en">Harness</a>
     <a href="#hardware">硬件<span>平台</span></a>
     <a href="#platforms">仿真器</a>
     <a href="#evaluation"><span lang="en">Benchmarks</span><span class="agent-short">评测</span></a>
@@ -51,6 +51,7 @@ nav_parent: /research/
         <h2>发现火情，信号却断了</h2>
         <p>楼体挡住了无线信号，边缘智能体收不到无人机拍下的火情图像。无人机该留在原地继续观察，还是先飞回有信号的位置？</p>
         <div class="agent-links">
+          <a href="#spatial-memory">空间记忆如何帮它重连 →</a>
           <a href="#cases">查看巡检过程 →</a>
           <a href="#evaluation">对比实验结果 →</a>
         </div>
@@ -64,8 +65,8 @@ nav_parent: /research/
       <p class="agent-lead">从城市街区、低空航线到远海和地月空间，传播时延和连接窗口各不相同。我们研究智能体如何感知无线链路，据此决定与谁协作、共享什么、何时行动，以及它们的行动如何反过来改变网络。</p>
       <div class="agent-topics">
         <details>
-          <summary>通信原生的智能体架构<span lang="en">Agent Harness</span></summary>
-          <p>让链路状态与视觉观测、记忆一起进入 Agent Loop。研究带宽、时延、抖动和丢包如何影响工具调用与行动顺序，何时在端侧运行模型，何时将推理交给边缘或云端。</p>
+          <summary>通信原生的 Agent Loop<span lang="en">Agent Harness</span></summary>
+          <p>让链路状态与视觉观测、记忆一起进入 Agent Loop。研究带宽、时延、抖动和丢包如何影响工具调用与行动顺序，何时在端侧运行模型，何时将推理交给边缘或云端。<a href="#harness">了解 CoNAH →</a></p>
         </details>
         <details>
           <summary>面向任务的信息传输<span lang="en">Agent Communication</span></summary>
@@ -76,8 +77,8 @@ nav_parent: /research/
           <p>当邻居不断变化，智能体怎样发现可用的传感器、计算资源和中继节点？研究能力描述、服务发现、跨节点工具调用与路由选择，以及设备离线后如何识别失效的能力信息。</p>
         </details>
         <details>
-          <summary>分布式记忆与协同决策<span lang="en">Multi-Agent Intelligence</span></summary>
-          <p>多台机器人分别观察同一空间，收到的线索可能过期或互相矛盾。研究如何对齐局部地图、保留信息来源、增量同步记忆，并在分配目标时减少重复搜索与行动冲突。</p>
+          <summary>空间记忆与协同决策<span lang="en">Spatial Memory</span></summary>
+          <p>多台机器人分别观察同一空间，收到的线索可能过期或互相矛盾。研究如何对齐局部地图、保留信息来源、增量同步记忆，并在分配目标时减少重复搜索与行动冲突。<a href="#spatial-memory">查看空间记忆 →</a></p>
         </details>
         <details>
           <summary>智能体参与无线网络优化<span lang="en">AI for Wireless</span></summary>
@@ -119,28 +120,60 @@ nav_parent: /research/
     </div>
   </section>
 
-  <section class="agent-panel" id="infrastructure" aria-labelledby="agent-infra">
-    <div class="section-heading">
-      <div><p>SOFTWARE</p><h2 id="agent-infra">CoNAH 与智能体软件架构</h2></div>
+  <section class="agent-panel" id="harness" aria-labelledby="agent-infra">
+    <div class="section-heading" id="infrastructure">
+      <div><p lang="en">COMMUNICATION-NATIVE AGENTIC HARNESS</p><h2 id="agent-infra">CoNAH · 通信原生的 Agent&nbsp;Harness</h2></div>
+      <a href="{{ conah }}">GitHub ↗</a>
     </div>
-    <p class="agent-lead">CoNA（Communication-Native Agents）是面向无线互联具身智能体的基础设施。智能体节点（Agent Node）自主选择行动，也可以向队友开放部分能力。其他设备只需提供拍照、测距等接口，就能作为物理工具（Callable Physical Tool）被调用。例如，机器人可以请路侧摄像头拍摄视野以外的路口。</p>
-    <div class="agent-projects">
+    <p class="agent-lead">在 CoNA 的具身智能体网络中，CoNAH 把通信纳入每一轮决策。智能体可以主动查询链路状态，结合当前观测与本地记忆，决定去哪里、调用什么工具、把哪些信息发给谁。</p>
+
+    <article class="agent-memory" id="spatial-memory" aria-labelledby="memory-title">
+      <div>
+        <p class="agent-label" lang="en">SPATIAL MEMORY</p>
+        <h3 id="memory-title">空间记忆</h3>
+        <p>两个房间隔墙相邻，机器人却可能要绕过走廊才能到达。WorldGraph 按实际走过的路线连接地点，把见过的物体和失败的尝试记在相应位置。规划下一步时，智能体能在本地检索相关地点，无需额外调用大模型。</p>
+        <p><strong>上一次在哪里能联系到队友？</strong> 在城市巡检中，无人机还会把沿途的链路状态记在图上。飞到楼后失联时，它先保存图像，再根据历史记录寻找能恢复通信的位置。</p>
+        <div class="agent-links">
+          <a href="{{ docs }}/guides/memory_and_audit.rst">记忆与检索机制 →</a>
+          <a href="#cases">查看断联恢复过程 →</a>
+        </div>
+      </div>
+      <figure>
+        <a href="{{ figures }}urban_fire_demo_relay.jpg" aria-label="打开巡检演示完整画面">
+          <img loading="lazy" width="1920" height="1080" src="{{ figures }}urban_fire_demo_relay.jpg" alt="WorldGraph 俯视图，沿无人机的飞行轨迹标出各处的链路状态">
+        </a>
+        <figcaption>城市巡检仿真 · 01:15　无人机恢复通信，转发已保存的图像。</figcaption>
+      </figure>
+    </article>
+    <p class="agent-finding">在同一建筑背面的断联仿真中，两组各运行 5 轮。保留 WorldGraph 时，任务<strong>成功 5 轮</strong>，移除后<strong>成功 0 轮</strong>。<a href="#evaluation">查看实验条件与对照数据 →</a></p>
+
+    <div class="agent-projects agent-capabilities">
       <article>
-        <h3><a href="{{ conah }}">CoNAH <span aria-hidden="true">↗</span></a></h3>
-        <p>Communication-Native Agentic Harness 将感知、推理、记忆、执行与通信组织到同一个会话中。智能体可以查询链路状态，向指定队友发送消息、广播线索或读取收件箱。</p>
+        <h3>Agent Loop 与工具调用</h3>
+        <p>每个智能体独立运行观察、决策和执行循环。Planner 根据观测和记忆选择工具，Toolkit 执行调用，并将结果带回下一轮。未接入大模型的设备也能提供拍照、测距等能力，供智能体调用。</p>
+        <a href="{{ docs }}/development/architecture.rst">了解 Agent Loop →</a>
+      </article>
+      <article>
+        <h3>信道感知通信</h3>
+        <p>智能体可以查询链路状态、定向发送消息、广播线索或读取收件箱。带宽有限时，搜索任务可以只发目标坐标，视觉核验任务则可以优先传输局部图像。</p>
         <a href="{{ docs }}/communication/tools_and_envelope.rst">通信工具与消息格式 →</a>
       </article>
       <article>
-        <h3>平台接入与任务开发</h3>
-        <p>平台模块连接相机、无线电和载具控制器。任务模块定义如何搜索、分配目标和确认结果。同一套通信接口可用于<a href="#platforms">仿真器</a>和<a href="#hardware">硬件平台</a>，便于对照实验。</p>
-        <a href="{{ docs }}/development/add_platform.rst">接入机器人平台 →</a>
+        <h3>断联下的本地决策</h3>
+        <p>本地控制与跨节点通信走不同的路径。即使无线消息无法送达，机器人仍能观测和移动。继续搜索、等待队友，还是回到有信号的位置，由任务策略决定。</p>
+        <a href="{{ docs }}/get_started/quickstart.rst">对比双机器人在不同信道下的路线 →</a>
+      </article>
+      <article>
+        <h3>执行回执与审计</h3>
+        <p>HarnessRuntime 记录工具调用及其结果，为运动和发包生成回执。复盘时可以逐步核对消息是否发出、对方是否收到、设备是否行动。任务最终是否成功，由独立评估器判定。</p>
+        <a href="{{ docs }}/guides/memory_and_audit.rst">查看回执与审计规则 →</a>
       </article>
     </div>
     <details class="agent-detail">
       <summary>从工具调用到任务完成，系统如何分层？</summary>
       <dl class="agent-rows">
         <div><dt>通用机制 · Harness</dt><dd>AgentSession 组织 Planner 与 Toolkit。通信模块用 Envelope 描述消息，用 CommEndpoint 收发消息。HarnessRuntime 记录工具调用、观测和回执，保留后续审计所需的证据。</dd></div>
-        <div><dt>平台适配 · Platforms</dt><dd>平台负责相机、激光雷达、无线电和载具控制器的接入。机内 RPC 连接本地服务，跨节点消息经过指定信道。飞控、避障和底盘的实时控制留在本地执行。</dd></div>
+        <div><dt>平台适配 · Platforms</dt><dd>平台模块连接相机、激光雷达、无线电和载具控制器。<a href="#platforms">仿真器</a>与<a href="#hardware">硬件平台</a>可使用同一套通信接口，飞控、避障和底盘的实时控制留在本地执行。<a href="{{ docs }}/development/add_platform.rst">接入机器人平台 →</a></dd></div>
         <div><dt>任务策略 · Tasks</dt><dd>任务定义搜索范围、目标分配、证据选择和完成条件。独立评估器检查任务结果。发送端有调用记录、接收端收到消息、设备执行了动作和任务最终成功，需要分别验证。</dd></div>
       </dl>
     </details>
@@ -222,7 +255,7 @@ nav_parent: /research/
         </tbody>
       </table>
     </div>
-    <p>在这些小样本仿真中，按链路条件选择图像载荷减少了限速时的上行量。断联时，保留链路历史的完整方法平均航程更短。结果只对应上述配置，实际无线电链路仍需独立验证。</p>
+    <p>在这些小样本仿真中，按链路条件选择图像载荷减少了限速时的上行量。断联时，利用<a href="#spatial-memory">空间记忆</a>寻找通信位置的完整方法平均航程更短。结果只对应上述配置，实际无线电链路仍需独立验证。</p>
     <p><a href="{{ docs }}/benchmarks/urban_fire.rst">实验设置与复现步骤 →</a>　<a href="{{ conah }}/blob/main/docs/benchmark_data/urban_fire_results.csv">完整数据表 →</a></p>
 
     <h2 class="agent-secondary">如何评估无线网络中的协作</h2>

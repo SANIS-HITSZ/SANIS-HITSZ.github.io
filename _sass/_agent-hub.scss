@@ -69,7 +69,7 @@
   padding: 3rem 0;
   scroll-margin-top: 4rem;
   [id] { scroll-margin-top: 5.5rem; }
-  &:focus, #topics:focus { outline: none; }
+  &:focus, #topics:focus, #infrastructure:focus, #spatial-memory:focus { outline: none; }
 }
 .agent-highlight {
   align-items: center;
@@ -105,6 +105,29 @@
 .agent-projects { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .agent-projects article { border-top: 3px solid var(--teal); padding-top: 1.25rem; }
 .agent-projects article > a { display: inline-block; margin-top: 1rem; font-size: 0.95rem; }
+.agent-memory {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 53% 42%;
+  gap: 5%;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  h3 { font-size: 1.65rem; }
+  strong { color: var(--ink); }
+  figure { margin: 0; }
+  // Show the WorldGraph panel of the existing 1920 × 1080 recording.
+  figure a { aspect-ratio: 708 / 473; display: block; overflow: hidden; position: relative; border-radius: 5px; }
+  img { position: absolute; width: 271.19%; height: auto; left: -168.08%; top: -17.34%; }
+  figcaption { font-size: 0.85rem; margin-top: 0.5rem; color: var(--muted); }
+}
+.agent-hub .agent-finding {
+  background: var(--mist);
+  border-left: 3px solid var(--teal);
+  padding: 1rem 1.25rem;
+  margin: 1.75rem 0 2.75rem;
+  strong { color: var(--ink); white-space: nowrap; }
+}
+.agent-capabilities article { border-top: 1px solid var(--line); }
 .agent-devices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -158,6 +181,9 @@
   .agent-hub { --gutter: 5vw; }
   .agent-demo { grid-template-columns: 1fr; gap: 1.5rem; }
   .agent-intro .agent-subtitle + p { font-size: 1rem; }
+  .agent-memory { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1.5rem; }
+  .agent-memory figure { max-width: 32rem; }
+  #harness .section-heading { align-items: start; flex-direction: column; gap: 0.75rem; }
   .agent-devices, .agent-modes { gap: 1.5rem; grid-template-columns: 1fr; }
   .agent-devices article { padding-top: 1rem; }
   .agent-devices svg { float: left; margin: 0.5rem 1rem 0 0; }
@@ -203,6 +229,7 @@
   }
 }
 @media (max-width: 740px) {
+  #agent-infra { font-size: clamp(1.25rem, 5.45vw, 1.55rem); }
   .agent-index a span { display: none; }
   .agent-index .agent-short { display: inline; }
   .agent-index a { font-size: clamp(0.8rem, 3.7vw, 0.94rem); }
