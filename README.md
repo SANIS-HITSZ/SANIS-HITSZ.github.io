@@ -42,12 +42,24 @@ articles:
     authors: "Author A, Author B"
     year: "2025"
     direction: "isac"       # isac | uav | vitals | agents
+    related_directions: [agents]  # 可选，跨方向展示时使用
     type: "journal"         # journal | conference | magazine
     venue: "Journal or conference name"
     url: "https://doi.org/..."
 ```
 
-方向取值：`isac` 为通信感知定位一体化，`uav` 为智能无人机与具身系统，`vitals` 为无线生命体征感知，`agents` 为具身智能体网络与基础设施。标记为 `agents` 的论文也会自动显示在对应的研究方向子页。文章类型会直接映射到筛选控件，请保持小写。
+方向取值：`isac` 为通信感知定位一体化，`uav` 为智能无人机与具身系统，`vitals` 为无线生命体征感知，`agents` 为具身智能体网络与基础设施。每篇论文只录入一次。上例以 `isac` 为主方向，加入 `related_directions: [agents]` 后，两种方向均可筛选到这篇文章，具身智能体专题也会自动收录。未设置关联方向的旧条目仍按主方向展示。文章类型会直接映射到筛选控件，请保持小写。
+
+## 具身智能体专题
+
+专题页位于 `/research/embodied-agent-networks/`。可在原研究方向的案例下链接到具体能力，也可从专题页链接回原案例。保留案例原有的视频与论文来源。
+
+| 内容 | 专题页锚点 |
+| --- | --- |
+| 具身基础能力 | `#capabilities`、`#perception`、`#localization`、`#mapping`、`#navigation`、`#avoidance`、`#control` |
+| 网络与时空基础设施 | `#networks`、`#leo`、`#cooperative-pnt`、`#integrated-networks` |
+| Harness 和空间记忆 | `#harness`、`#spatial-memory` |
+| 硬件平台、仿真器、评测与案例 | `#hardware`、`#platforms`、`#evaluation`、`#cases` |
 
 ## 研究案例与视频
 

@@ -8,7 +8,12 @@ permalink: /research/embodied-agent-networks/
 nav_parent: /research/
 ---
 {% include base_path %}
-{% assign papers = site.data.articles.articles | where: "direction", "agents" %}
+{% assign papers = "" | split: "," %}
+{% for paper in site.data.articles.articles %}
+  {% if paper.direction == "agents" or paper.related_directions contains "agents" %}
+    {% assign papers = papers | push: paper %}
+  {% endif %}
+{% endfor %}
 {% assign products = site.data.agent_products.items | where: "published", true %}
 {% assign figures = "/assets/images/research/agents/" | relative_url %}
 {% assign conah = "https://github.com/ppppyq/CoNAH" %}
@@ -20,7 +25,7 @@ nav_parent: /research/
       <a class="agent-back" href="{{ base_path }}/research/#agents">← 返回研究方向</a>
       <h1>{{ page.title | replace_first: "与", "<wbr>与" }}</h1>
       <p class="agent-subtitle" lang="en">{{ page.kicker }}</p>
-      <p>我们研究大规模具身智能体如何通过无线网络协作。机器人、无人机与基站可接入大模型，自主决策。未接入模型的设备也能作为工具，供智能体调用。</p>
+      <p>从地面机器人、低空无人机到轨道卫星，我们研究大规模具身智能体如何通过无线网络协作。接入大模型的节点可以自主决策，其他设备也能开放感知、定位等能力，供智能体调用。</p>
       <div class="agent-links">
         <a href="{{ conah }}">CoNAH 源码 ↗</a>
         <a href="https://sanis-hitsz.github.io/LAESim/">LAESim 仿真平台 ↗</a>
@@ -31,7 +36,8 @@ nav_parent: /research/
 
   <nav class="agent-index" aria-label="本研究方向的页面目录">
     <a href="#overview"><span>研究</span>概览</a>
-    <a href="#networks"><span>无线</span>组网</a>
+    <a href="#capabilities"><span>具身</span>基础能力</a>
+    <a href="#networks">网络与时空<span>基础设施</span></a>
     <a href="#harness" lang="en">Harness</a>
     <a href="#hardware">硬件<span>平台</span></a>
     <a href="#platforms">仿真器</a>
@@ -62,7 +68,7 @@ nav_parent: /research/
       <div class="section-heading">
         <div><p>RESEARCH TOPICS</p><h2 id="agent-topics">研究主题</h2></div>
       </div>
-      <p class="agent-lead">从城市街区、低空航线到远海和地月空间，传播时延和连接窗口各不相同。我们研究智能体如何感知无线链路，据此决定与谁协作、共享什么、何时行动，以及它们的行动如何反过来改变网络。</p>
+      <p class="agent-lead">以无人机巡检为例，<a href="#capabilities">具身基础能力</a>让无人机识别目标、定位并绕开障碍。<a href="#networks">网络与时空基础设施</a>支持节点交换观测、对齐位置与时间。<a href="#harness">Harness</a> 将这些信息用于下一轮决策，根据链路变化调整行动。</p>
       <div class="agent-topics">
         <details>
           <summary>通信原生的 Agent Loop<span lang="en">Agent Harness</span></summary>
@@ -74,7 +80,7 @@ nav_parent: /research/
         </details>
         <details>
           <summary>动态组网与跨节点调用<span lang="en">Agent Networking</span></summary>
-          <p>当邻居不断变化，智能体怎样发现可用的传感器、计算资源和中继节点？研究能力描述、服务发现、跨节点工具调用与路由选择，以及设备离线后如何识别失效的能力信息。</p>
+          <p>当邻居不断变化，智能体怎样发现可用的传感器、计算资源和中继节点？研究能力描述、服务发现、跨节点工具调用与路由选择，以及设备离线后如何识别失效的能力信息。<a href="#leo">低轨卫星通导与协作 →</a></p>
         </details>
         <details>
           <summary>空间记忆与协同决策<span lang="en">Spatial Memory</span></summary>
@@ -92,11 +98,76 @@ nav_parent: /research/
     </section>
   </div>
 
-  <section class="agent-panel" id="networks" aria-labelledby="agent-networks">
-    <div class="section-heading">
-      <div><p>WIRELESS NETWORKS</p><h2 id="agent-networks">节点如何连接，任务由谁分配</h2></div>
+  <section class="agent-panel" id="capabilities" aria-labelledby="agent-capabilities">
+    <p class="agent-label" lang="en">EMBODIED CAPABILITIES</p>
+    <h2 id="agent-capabilities">具身基础能力</h2>
+    <p class="agent-lead">“到楼后检查疑似起火的窗口。”无人机如何把这条指令变成一条安全可行的航线，并在飞行中随时调整？</p>
+    <div class="agent-skills">
+      <article id="perception">
+        <p class="agent-label" lang="en">PERCEPTION</p>
+        <h3>环境感知</h3>
+        <p>相机识别目标，激光雷达测量障碍物距离。无线感知还可以从信号变化中提取动作与呼吸等线索，补充视觉观测。</p>
+        <a href="{{ base_path }}/research/#vitals">无线生命体征感知案例 →</a>
+      </article>
+      <article id="localization">
+        <p class="agent-label" lang="en">LOCALIZATION</p>
+        <h3>高精度定位</h3>
+        <p>飞近楼体时，卫星信号可能受到遮挡。研究如何融合 GNSS、<a href="{{ base_path }}/datasets/#uwb-aoa">UWB</a> 测距与视觉惯性观测，估计自身位姿和定位误差。</p>
+        <a href="{{ base_path }}/research/#isac">通感定位一体化案例 →</a>
+      </article>
+      <article id="mapping">
+        <p class="agent-label" lang="en">MAPPING</p>
+        <h3>环境建图</h3>
+        <p>通过 SLAM 和三维重建确定建筑轮廓与可通行区域。再把窗口、疑似火点等语义线索关联到地图位置，供后续复查。</p>
+        <a href="#spatial-memory">地图如何用于空间记忆 →</a>
+      </article>
+      <article id="navigation">
+        <p class="agent-label" lang="en">PLANNING &amp; NAVIGATION</p>
+        <h3>规划与导航</h3>
+        <p>较短的路线可能穿过通信盲区，绕行却能保持与队友的联系。研究如何结合地图、目标视角和无线覆盖选择航线与观测点。</p>
+        <a href="#networks">网络覆盖与协作 →</a>
+      </article>
+      <article id="avoidance">
+        <p class="agent-label" lang="en">OBSTACLE AVOIDANCE</p>
+        <h3>自主避障</h3>
+        <p>遇到临时障碍时，机载系统利用局部点云更新轨迹。即使与远端智能体失去联系，也要能在本地完成避障和紧急制动。</p>
+        <a href="{{ base_path }}/research/#uav">智能无人机与具身系统案例 →</a>
+      </article>
+      <article id="control">
+        <p class="agent-label" lang="en">CONTROL</p>
+        <h3>运动控制</h3>
+        <p>飞控将目标轨迹转为姿态与速度指令，根据反馈修正偏差。研究如何让高层任务指令适配不同载具的动力学约束。</p>
+        <a href="#platforms">无人机飞行闭环仿真 →</a>
+      </article>
     </div>
-    <p class="agent-lead">研究无线组网时，我们分别考察消息经过哪些节点、谁拥有决策权，以及每台设备具备哪些能力。</p>
+    <aside class="agent-finding">
+      <strong>智能体怎样调用这些能力？</strong> <a href="#harness">Harness</a> 可以请求拍摄、查询位姿或指定观测点。平台负责持续运行定位、避障和控制，任务模块根据返回的证据判断巡检是否完成。
+    </aside>
+  </section>
+
+  <section class="agent-panel" id="networks" aria-labelledby="agent-networks">
+    <p class="agent-label" lang="en">NETWORKS &amp; PNT INFRASTRUCTURE</p>
+    <h2 id="agent-networks">网络与时空基础设施</h2>
+    <p class="agent-lead">两台机器人各自报告了一个火点。它们看到的是同一处火情吗？无线网络负责传递观测，定位、导航与授时（PNT）服务为跨节点协作提供共同的空间和时间参考。</p>
+
+    <div class="agent-projects agent-pnt">
+      <article id="leo">
+        <p class="agent-label" lang="en">LOW EARTH ORBIT · LEO</p>
+        <h3>低轨卫星通导一体化</h3>
+        <p>飞出地面基站覆盖区后，无人机需要回传图像，也需要可靠的位置和时间参考。我们研究低轨卫星通信与导航如何共享信号和资源，以及卫星切换时如何保持连接与定位的连续性。</p>
+        <p>当卫星具备自主决策能力时，还可以进一步研究它如何根据可见窗口、任务优先级和星上资源，协调观测与转发。</p>
+      </article>
+      <article id="cooperative-pnt">
+        <p class="agent-label" lang="en">COOPERATIVE PNT</p>
+        <h3>协同定位、导航与授时</h3>
+        <p>在楼宇遮挡的街区，空中节点与地面机器人能否利用相对测距、时钟偏差和各自的位置估计，帮助队友缩小定位误差？</p>
+        <p>例如，无人机发出位置后仍在移动。地面机器人需要根据观测时间与传输时延，判断这条位置记录能否继续用于定位。</p>
+        <a href="#localization">单机定位与多传感器融合 →</a>
+      </article>
+    </div>
+
+    <h3 class="agent-secondary" id="integrated-networks">空天地一体化组网</h3>
+    <p class="agent-lead">地面基站提供接入，无人机可以飞到遮挡区上方充当中继，卫星链路则可用于跨区域回传。节点如何在这些路径之间切换？我们从三种基本接入方式出发研究覆盖、时延与协作的关系。</p>
     <div class="agent-modes">
       <article>
         <img src="{{ figures }}network-infrastructure.svg" width="240" height="92" loading="lazy" alt="多个节点分别连接同一无线接入点">
@@ -117,6 +188,12 @@ nav_parent: /research/
     <div class="agent-contrast">
       <h3>同一栋楼，四种分工方式</h3>
       <p><strong>集中式</strong>由调度节点分配所有房间。<strong>分布式</strong>由各机器人依据本地观测和收到的线索自行选择房间。<strong>分层式</strong>由上层划分楼层，各小组再分配房间。<strong>混合式</strong>允许机器人在断联时切换到授权范围内的自主决策，恢复连接后再协调进度。</p>
+    </div>
+    <div class="agent-links">
+      <a href="{{ base_path }}/research/#isac">通信感知定位一体化 →</a>
+      <a href="{{ base_path }}/datasets/#uwb-aoa">UWB 测向数据与定位源码 →</a>
+      <a href="#harness">Harness 如何利用链路状态 →</a>
+      <a href="#platforms">物理与网络联合仿真 →</a>
     </div>
   </section>
 
@@ -150,7 +227,7 @@ nav_parent: /research/
     <div class="agent-projects agent-capabilities">
       <article>
         <h3>Agent Loop 与工具调用</h3>
-        <p>每个智能体独立运行观察、决策和执行循环。Planner 根据观测和记忆选择工具，Toolkit 执行调用，并将结果带回下一轮。未接入大模型的设备也能提供拍照、测距等能力，供智能体调用。</p>
+        <p>每个智能体独立运行观察、决策和执行循环。Planner 根据观测和记忆选择工具，Toolkit 执行调用，并将结果带回下一轮。未接入大模型的设备也能提供拍照、测距等能力，供智能体调用。<a href="#capabilities">查看具身基础能力 →</a></p>
         <a href="{{ docs }}/development/architecture.rst">了解 Agent Loop →</a>
       </article>
       <article>
@@ -236,7 +313,7 @@ nav_parent: /research/
     </div>
     <details class="agent-detail">
       <summary>远海、卫星与月面任务中的连接窗口</summary>
-      <p>在远海巡测中，水面载具何时应该等待岸站覆盖，何时值得请求空中中继？在地月通信中，月球车如何利用轨道卫星的可见窗口，优先回传关键观测，并在长传播时延和周期性断联下独立工作？这些是面向远期应用的研究问题。</p>
+      <p>在远海巡测中，水面载具何时应该等待岸站覆盖，何时值得请求空中中继？在地月通信中，月球车如何利用轨道卫星的可见窗口，优先回传关键观测，并在长传播时延和周期性断联下独立工作？这些是面向远期应用的研究问题。<a href="#leo">低轨卫星通导研究 →</a></p>
     </details>
   </section>
 

@@ -112,12 +112,14 @@ body { margin: 0; }
 .case-group summary span { color: var(--blue); font-family: Arial, sans-serif; font-size: 0.85rem; font-weight: 700; }
 .case-group summary strong { font-size: 1.3rem; }
 .case-group summary em { color: var(--muted); font-size: 0.85rem; font-style: normal; }
+.case-related { color: var(--blue); font-size: 0.95rem; font-weight: 700; text-underline-offset: 0.22em; }
 .case-group[open] summary { margin-bottom: 1.5rem; }
 .article-filters { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: 2.5rem 0 2rem; max-width: 960px; }
 .article-filters label { color: var(--muted); display: grid; font-size: 0.85rem; font-weight: 700; gap: 0.45rem; }
 .article-filters select { background: #fff; border: 1px solid var(--line); border-radius: 0; color: var(--ink); font: inherit; padding: 0.7rem 0.8rem; }
 .article-list { list-style: none; margin: 0; padding: 0; }
 .article-list li { align-items: start; border-top: 1px solid var(--line); display: flex; gap: 2rem; justify-content: space-between; padding: 1.4rem 0; }
+.article-list li[hidden] { display: none; }
 .article-list li:last-child { border-bottom: 1px solid var(--line); }
 .article-list p { color: var(--muted); margin: 0; }
 .article-list div > p:first-child { color: var(--blue); font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; }

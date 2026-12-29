@@ -23,7 +23,7 @@ permalink: /research/
       <div class="area-card__content">
         <p>EMBODIED AGENT NETWORKS AND INFRASTRUCTURE</p>
         <h2>具身智能体网络<wbr>与基础设施</h2><span></span>
-        <p>研究机器人、无人机与基站如何在带宽受限、链路中断的环境下共享观测、分配任务，构建支撑大规模无线互联与协作的基础设施。</p>
+        <p>从感知、定位与自主避障出发，研究地面网络、空中中继与低轨卫星通导如何支持大规模具身智能体协作。</p>
         <a href="{{ '/research/embodied-agent-networks/' | relative_url }}" aria-label="了解具身智能体网络与基础设施">Learn more <b aria-hidden="true">→</b></a>
       </div>
     </article>
@@ -45,6 +45,7 @@ permalink: /research/
       <iframe title="通信感知定位案例四" src="https://player.bilibili.com/player.html?isOutside=true&aid=862108530&bvid=BV16G4y1m77A&cid=945410501&p=1&autoplay=0" allowfullscreen></iframe>
       <iframe title="通信感知定位案例五" src="https://player.bilibili.com/player.html?isOutside=true&aid=546058909&bvid=BV1Qq4y157WZ&cid=350630629&p=1&autoplay=0" allowfullscreen></iframe>
     </div>
+    <p><a class="case-related" href="{{ '/research/embodied-agent-networks/' | relative_url }}#cooperative-pnt">具身智能体专题 · 协同定位与授时 →</a></p>
   </details>
 
   <details class="case-group" id="uav">
@@ -57,6 +58,7 @@ permalink: /research/
       <iframe title="无人机具身智能案例五" src="https://player.bilibili.com/player.html?isOutside=true&aid=213709223&bvid=BV1Ta411a7zb&cid=590316822&p=1&autoplay=0" allowfullscreen></iframe>
       <iframe title="无人机具身智能案例六" src="https://player.bilibili.com/player.html?isOutside=true&aid=503115801&bvid=BV1SN411o7fS&cid=338091059&p=1&autoplay=0" allowfullscreen></iframe>
     </div>
+    <p><a class="case-related" href="{{ '/research/embodied-agent-networks/' | relative_url }}#navigation">具身智能体专题 · 规划、避障与运动控制 →</a></p>
   </details>
 
   <details class="case-group" id="vitals">
@@ -66,6 +68,7 @@ permalink: /research/
       <iframe title="无线生命体征感知案例二" src="https://player.bilibili.com/player.html?isOutside=true&aid=114301125791431&bvid=BV1xEdpYsEQq&cid=29298132026&p=1&autoplay=0" allowfullscreen></iframe>
       <iframe title="无线生命体征感知案例三" src="https://player.bilibili.com/player.html?isOutside=true&aid=113190239211139&bvid=BV1kYsbegEFP&cid=25978866968&p=1&autoplay=0" allowfullscreen></iframe>
     </div>
+    <p><a class="case-related" href="{{ '/research/embodied-agent-networks/' | relative_url }}#perception">具身智能体专题 · 环境感知与多模态观测 →</a></p>
   </details>
 </section>
 
@@ -82,4 +85,12 @@ permalink: /research/
   <p class="article-empty" data-article-empty>暂无公开文章。</p>
 </section>
 
+<script>
+  function showResearchCase() {
+    const group = document.getElementById(location.hash.slice(1));
+    if (group && group.classList.contains('case-group')) group.open = true;
+  }
+  showResearchCase();
+  window.addEventListener('hashchange', showResearchCase);
+</script>
 <script src="{{ base_path }}/assets/js/article-filter.js" defer></script>

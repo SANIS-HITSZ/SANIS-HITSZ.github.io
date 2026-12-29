@@ -14,7 +14,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var visibleCount = 0;
     articles.forEach(function (article) {
       var visible = Object.keys(activeFilters).every(function (key) {
-        return activeFilters[key] === "all" || article.dataset[key] === activeFilters[key];
+        if (activeFilters[key] === "all") return true;
+        if (key === "direction") return article.dataset.direction.split(" ").includes(activeFilters[key]);
+        return article.dataset[key] === activeFilters[key];
       });
       article.hidden = !visible;
       if (visible) visibleCount += 1;
