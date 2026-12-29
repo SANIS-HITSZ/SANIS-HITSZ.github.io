@@ -77,7 +77,8 @@
   gap: 5%;
   grid-template-columns: 48% 47%;
   .agent-label { letter-spacing: 0.06em; font-size: 0.9rem; }
-  h2 { font-size: clamp(1.65rem, 2.7vw, 2.25rem); text-wrap: balance; }
+  h2 { font-size: clamp(1.65rem, 2.7vw, 2.25rem); }
+  h2 span { display: inline-block; }
 }
 .agent-highlight .agent-video { margin: 0; max-width: none; min-width: 0; }
 #topics { margin-top: 3.5rem; border-top: 1px solid var(--line); padding-top: 2.5rem; }
