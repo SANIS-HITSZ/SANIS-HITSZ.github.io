@@ -77,17 +77,9 @@
   gap: 5%;
   grid-template-columns: 48% 47%;
   .agent-label { letter-spacing: 0.06em; font-size: 0.9rem; }
-  h2 { font-size: clamp(1.65rem, 2.7vw, 2.25rem); }
+  h2 { font-size: clamp(1.65rem, 2.7vw, 2.25rem); text-wrap: balance; }
 }
-.agent-preview {
-  aspect-ratio: 1.95;
-  border-radius: 6px;
-  display: block;
-  overflow: hidden;
-  position: relative;
-  // Crop the camera view out of the full simulation dashboard.
-  img { position: absolute; width: 171%; height: auto; left: -3%; top: -32%; }
-}
+.agent-highlight .agent-video { margin: 0; max-width: none; min-width: 0; }
 #topics { margin-top: 3.5rem; border-top: 1px solid var(--line); padding-top: 2.5rem; }
 .agent-topics {
   display: grid;
@@ -202,14 +194,11 @@
   .agent-devices article { padding-top: 1rem; }
   .agent-devices svg { float: left; margin: 0.5rem 1rem 0 0; }
   .agent-modes img { height: 8rem; padding: 1rem; }
-  .agent-highlight { grid-template-columns: 42% 54%; gap: 4%; }
-  .agent-preview { aspect-ratio: 1.5; }
-  .agent-preview img { top: -20%; }
-
+  .agent-highlight { grid-template-columns: 1fr; gap: 1.35rem; }
 }
 @media (max-width: 760px) {
   .agent-hub { --gutter: max(1.1rem, 5vw); }
-  .agent-intro, .agent-highlight, .agent-projects, .agent-topics { gap: 0; grid-template-columns: 1fr; }
+  .agent-intro, .agent-projects, .agent-topics { gap: 0; grid-template-columns: 1fr; }
   .agent-intro { padding-block: 1.75rem 0.5rem; }
   .agent-intro > div { padding: 0; }
   .agent-intro h1 { font-size: clamp(1.4rem, 7.25vw, 2.5rem); }
@@ -220,9 +209,7 @@
   .agent-intro .agent-links a:first-child { padding: 0.55rem 0.85rem; }
   .agent-index a { padding-block: 0.85rem; font-size: 0.9rem; }
   .agent-panel { padding: 1.75rem 0; scroll-margin-top: 3.5rem; }
-  .agent-projects, .agent-highlight { gap: 1.35rem; }
-  .agent-preview { aspect-ratio: 2; }
-  .agent-preview img { top: -30%; }
+  .agent-projects { gap: 1.35rem; }
   #topics { margin-top: 2rem; padding-top: 2rem; }
   .agent-rows > div { gap: 0.5rem; grid-template-columns: 1fr; }
   .agent-rows dt, .agent-topics summary { font-size: 1.05rem; }
