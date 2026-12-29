@@ -27,6 +27,7 @@ nav_parent: /research/
       <p class="agent-subtitle" lang="en">{{ page.kicker }}</p>
       <p>从地面机器人、低空无人机到轨道卫星，我们研究大规模具身智能体如何通过无线网络协作。接入大模型的节点可以自主决策，其他设备也能开放感知、定位等能力，供智能体调用。</p>
       <div class="agent-links">
+        <a href="#highlights">研究成果 ↓</a>
         <a href="{{ conah }}">CoNAH 源码 ↗</a>
         <a href="https://sanis-hitsz.github.io/LAESim/">LAESim 仿真平台 ↗</a>
       </div>
@@ -63,6 +64,32 @@ nav_parent: /research/
         </div>
       </div>
     </article>
+
+    <section id="highlights" class="agent-highlights" aria-labelledby="highlights-title">
+      <p class="agent-label" lang="en">RESEARCH HIGHLIGHTS</p>
+      <h2 id="highlights-title">面向低空无人机的任务驱动通信</h2>
+      <p class="agent-lead">巡航时要及时回报位置，发现火情时要传回能核验的图像，协作时又要为队友留出带宽。我们从任务出发，研究在什么时间、为哪个节点、传送哪些信息。</p>
+      <div class="agent-gallery">
+        <article>
+          <a href="#task-stl"><img loading="lazy" src="{{ figures }}stl-navigation.webp" width="960" height="540" alt="无人机在仿真农场执行取送任务">从自然语言指令到可验证航线 →</a>
+          <p>把到达时限、访问顺序与避障要求转成可检查的时序约束，飞行中持续核对执行进度。</p>
+        </article>
+        <article>
+          <a href="#airborne-service"><img loading="lazy" src="{{ figures }}aerial-service.webp" width="1087" height="665" alt="空中基站为地面节点提供图像上传和状态回传服务">按任务时限调度空中基站 →</a>
+          <p>当一个节点需要限时交付数据，另一个需要持续保持速率，怎样协同调整航迹、功率和带宽？</p>
+        </article>
+        <article>
+          <a href="#prototypes"><img loading="lazy" src="{{ figures }}cellular-uav.webp" width="887" height="651" alt="网联无人机的通信模块与手机控制端">网联无人机与多机控制平台 →</a>
+          <p>通过蜂窝通信模块和软件无线电基站，联合观察飞行状态、链路质量与视频回传表现。</p>
+        </article>
+      </div>
+      <div class="agent-links">
+        <a href="#field-tests">感知与定位实验 →</a>
+        <a href="#fanet">网络韧性与感算协同 →</a>
+        <a href="#joint-sim">LAESim 联合仿真 →</a>
+        {% if papers.size > 0 %}<a href="#publications">相关论文与预印本 →</a>{% endif %}
+      </div>
+    </section>
 
     <section id="topics" aria-labelledby="agent-topics">
       <div class="section-heading">
@@ -107,13 +134,13 @@ nav_parent: /research/
         <p class="agent-label" lang="en">PERCEPTION</p>
         <h3>环境感知</h3>
         <p>相机识别目标，激光雷达测量障碍物距离。无线感知还可以从信号变化中提取动作与呼吸等线索，补充视觉观测。</p>
-        <a href="{{ base_path }}/research/#vitals">无线生命体征感知案例 →</a>
+        <a href="#field-tests">多帧红外检测实验 →</a>
       </article>
       <article id="localization">
         <p class="agent-label" lang="en">LOCALIZATION</p>
         <h3>高精度定位</h3>
         <p>飞近楼体时，卫星信号可能受到遮挡。研究如何融合 GNSS、<a href="{{ base_path }}/datasets/#uwb-aoa">UWB</a> 测距与视觉惯性观测，估计自身位姿和定位误差。</p>
-        <a href="{{ base_path }}/research/#isac">通感定位一体化案例 →</a>
+        <a href="#uwb-imu">单锚点融合定位实验 →</a>
       </article>
       <article id="mapping">
         <p class="agent-label" lang="en">MAPPING</p>
@@ -140,6 +167,36 @@ nav_parent: /research/
         <a href="#platforms">无人机飞行闭环仿真 →</a>
       </article>
     </div>
+    <section id="field-tests" aria-labelledby="field-title">
+      <h3 class="agent-secondary" id="field-title">感知与定位实验</h3>
+      <div class="agent-projects agent-trials">
+        <article>
+          {% include agent-video.html clip="infrared-detection" caption="室外检测演示 · 右下角为红外画面" %}
+          <h3>FF-YOLO 多帧红外目标检测</h3>
+          <p>远处的无人机在单帧红外图像里只占几个像素。FF-YOLO 融合相邻帧的运动信息，帮助模型区分目标与背景。</p>
+          <dl class="agent-measurements">
+            <div><dt>召回率</dt><dd>80.9% → <strong>85.3%</strong></dd></div>
+            <div><dt>mAP50</dt><dd>87.1% → <strong>91.0%</strong></dd></div>
+          </dl>
+          <p>与 YOLO11s 相比，三帧方案的两项指标分别提高 4.4 和 3.9 个百分点。改用五帧时，召回率为 83.7%，mAP50 为 89.3%。</p>
+        </article>
+        <article id="uwb-imu">
+          {% include agent-video.html clip="uwb-flight" caption="室内飞行实验 · 单锚点 UWB 与惯性测量" %}
+          <h3>单锚点 UWB 与 IMU 融合定位</h3>
+          <p>在弱纹理或光照变化较大的环境中，团队利用因子图融合超宽带测距和惯性观测，估计无人机的位置与姿态。</p>
+          <dl class="agent-measurements">
+            <div><dt>仅用 UWB</dt><dd>0.6349 m</dd></div>
+            <div><dt>单锚点融合</dt><dd><strong>0.3838 m</strong></dd></div>
+          </dl>
+          <p>这组阶段性实验比较了位置均方根误差（RMSE），数值越小越好。采用多个锚点的 ToA 对照组为 0.3071 m。<a href="#prototypes">查看定位模组 →</a></p>
+        </article>
+      </div>
+      <details class="agent-detail">
+        <summary>从多模态观测到多机协同感知</summary>
+        <p>可见光与红外相机提供外观线索，毫米波雷达补充距离和运动信息。实验平台将不同传感器的观测关联为目标航迹。多架无人机从不同视角接续观察时，还要判断各自看到的是否为同一目标。</p>
+        <p>团队进一步结合环境信息与多模态大模型，研究如何从航迹和场景推断目标行为。<a href="https://doi.org/10.1109/miot.2025.3646875">目标意图识别论文 ↗</a>　<a href="{{ base_path }}/research/#vitals">无线生命体征感知案例 →</a></p>
+      </details>
+    </section>
     <aside class="agent-finding">
       <strong>智能体怎样调用这些能力？</strong> <a href="#harness">Harness</a> 可以请求拍摄、查询位姿或指定观测点。平台负责持续运行定位、避障和控制，任务模块根据返回的证据判断巡检是否完成。
     </aside>
@@ -155,7 +212,8 @@ nav_parent: /research/
         <p class="agent-label" lang="en">LOW EARTH ORBIT · LEO</p>
         <h3>低轨卫星通导一体化</h3>
         <p>飞出地面基站覆盖区后，无人机需要回传图像，也需要可靠的位置和时间参考。我们研究低轨卫星通信与导航如何共享信号和资源，以及卫星切换时如何保持连接与定位的连续性。</p>
-        <p>当卫星具备自主决策能力时，还可以进一步研究它如何根据可见窗口、任务优先级和星上资源，协调观测与转发。</p>
+        <p>团队在卫星与无人机协同的非地面网络（NTN）研究中，将定位与通信服务放在同一架构下讨论。卫星如何自主安排观测与转发，是进一步的研究问题。</p>
+        <a href="https://doi.org/10.1109/mnet.2024.3384298">卫星与无人机协同通导论文 ↗</a>
       </article>
       <article id="cooperative-pnt">
         <p class="agent-label" lang="en">COOPERATIVE PNT</p>
@@ -185,6 +243,13 @@ nav_parent: /research/
         <p>部分节点同时连接基站与附近队友。进入盲区的地面机器人可以借助空中中继，也可以先保存观测，在恢复连接后转发。</p>
       </article>
     </div>
+    <h3 class="agent-secondary" id="fanet">链路变化时，如何继续协作？</h3>
+    <dl class="agent-rows">
+      <div><dt>飞行自组网重构</dt><dd>部分节点失效后，团队用图注意力网络表示当前拓扑，联合调整节点间连接和无人机位置，在恢复网络容量的同时考虑移动能耗与重构时间。<a href="https://doi.org/10.7527/S1000-6893.2026.33854">FANET 研究论文 ↗</a></dd></div>
+      <div><dt>AFDM 自适应波形</dt><dd>针对低空链路中的多径与快速变化，团队研究如何利用信道探测结果，在不同波形与资源配置之间切换，兼顾业务可靠性、吞吐量和能耗。</dd></div>
+      <div><dt>机间协同推理</dt><dd>感知无人机先执行视觉语言模型的一部分，再由邻机接续推理。团队利用 FloodNet 航拍问答和 FastVLM 对比完整推理与切分推理的回答，研究怎样根据邻机负载和链路质量选择切分点，避免少数节点过早耗尽电量。<a href="https://doi.org/10.1109/iswcs69382.2026.11713728">感算网络研究论文 ↗</a></dd></div>
+    </dl>
+    <p><a href="#airborne-service">查看空中基站的三种时序服务仿真 →</a></p>
     <div class="agent-contrast">
       <h3>同一栋楼，四种分工方式</h3>
       <p><strong>集中式</strong>由调度节点分配所有房间。<strong>分布式</strong>由各机器人依据本地观测和收到的线索自行选择房间。<strong>分层式</strong>由上层划分楼层，各小组再分配房间。<strong>混合式</strong>允许机器人在断联时切换到授权范围内的自主决策，恢复连接后再协调进度。</p>
@@ -224,6 +289,16 @@ nav_parent: /research/
     </article>
     <p class="agent-finding">在同一建筑背面的断联仿真中，两组各运行 5 轮。保留 WorldGraph 时，任务<strong>成功 5 轮</strong>，移除后<strong>成功 0 轮</strong>。<a href="#evaluation">查看实验条件与对照数据 →</a></p>
 
+    <article class="agent-study" id="task-stl">
+      <div>
+        <p class="agent-label" lang="en">TASK SPECIFICATION</p>
+        <h3>从自然语言指令到可验证航线</h3>
+        <p>“先取货，再飞往附近的停机点，全程避开禁飞区。”团队用大语言模型把这类指令翻译成信号时序逻辑（STL）规范，明确哪些动作有先后顺序，哪些条件需要全程满足。</p>
+        <p>规划器根据约束生成航线。执行时，监测器检查轨迹是否符合规范。如果原计划不可行，系统诊断冲突，在允许范围内调整任务条件，再次验证，保留严格的安全约束。</p>
+        <div class="agent-links"><a href="https://doi.org/10.1109/tccn.2026.3717937">导航与规范修复论文 ↗</a><a href="https://github.com/SANIS-HITSZ/NL2STL-LoRA">NL2STL 代码 ↗</a></div>
+      </div>
+      {% include agent-video.html clip="stl-navigation" caption="自然语言导航仿真 · 起飞、取货与前往停机点" %}
+    </article>
     <div class="agent-projects agent-capabilities">
       <article>
         <h3>Agent Loop 与工具调用</h3>
@@ -260,6 +335,22 @@ nav_parent: /research/
     <p class="agent-label">HARDWARE</p>
     <h2 id="agent-hardware">具身智能体硬件平台</h2>
     <p class="agent-lead">无人机巡检时，传感器采集观测，机载计算机处理数据，无线电把关键线索传给队友。我们研究每个环节如何影响协作。</p>
+    <div class="agent-gallery agent-prototypes" id="prototypes">
+      <article>
+        <a href="{{ figures }}localization-module.webp"><img loading="lazy" width="639" height="785" src="{{ figures }}localization-module.webp" alt="带有顶部天线和相机的室内外定位模组">室内外无缝定位模组</a>
+        <p>融合激光雷达、相机、IMU、GNSS 和 UWB，在进出建筑时对齐坐标系，连续估计位姿并重建三维环境。</p>
+      </article>
+      <article>
+        <a href="{{ figures }}cellular-uav.webp"><img loading="lazy" width="887" height="651" src="{{ figures }}cellular-uav.webp" alt="蜂窝通信、视频与协议转换模块安装在无人机上">网联无人机实验平台</a>
+        <p>将蜂窝模块、机载相机和手机控制端连接起来，用于远程操控、基站数据采集与自适应码率视频回传实验。</p>
+      </article>
+      <article>
+        <a href="{{ figures }}sdr-base-station.webp"><img loading="lazy" width="691" height="922" src="{{ figures }}sdr-base-station.webp" alt="实验室软件无线电基站、天线和监测工作站">SDR 多机通信与控制平台</a>
+        <p>基于软件无线电基站，从同一控制端向多架无人机下发指令，同步观察飞行状态与通信状态，比较不同链路条件下的执行表现。</p>
+      </article>
+    </div>
+    <p class="agent-finding">在通信终端方面，团队还研究多制式射频与基带设计、5G-A 与卫星融合模组，以及缺少固定网络覆盖时的终端自组网。</p>
+    <h3 class="agent-secondary">平台接入与硬件在环验证</h3>
     <div class="agent-devices">
       <article>
         <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -301,6 +392,16 @@ nav_parent: /research/
     <div class="section-heading">
       <div><p>SIMULATORS</p><h2 id="agent-platforms">物理环境与无线网络仿真</h2></div>
     </div>
+    <article class="agent-study" id="joint-sim">
+      <div>
+        <p class="agent-label" lang="en">LAESim × ns-3</p>
+        <h3>把无人机航迹与数据包放在同一时间轴上</h3>
+        <p>巡检图像迟到了，时间花在绕障、图像采集，还是无线传输？LAESim 在同一场景记录载具位置、传感器观测、任务事件和 ns-3 消息传输过程，便于逐步核对。</p>
+        <p>团队可以固定航迹，改变无线链路或路由方式，再比较消息到达时间和任务完成情况。</p>
+        <div class="agent-links"><a href="#cases">城市巡检演示 →</a><a href="#evaluation">信道对照实验 →</a></div>
+      </div>
+      {% include agent-video.html clip="laesim-inspection" caption="LAESim 运行画面 · 无人机绕塔飞行与点云观测" %}
+    </article>
     <p class="agent-lead"><a href="https://sanis-hitsz.github.io/LAESim/">LAESim ↗</a> 是独立的空天地海多载具仿真平台。智能体选择航线后，场景中的位置和遮挡随之变化，下一次决策又会收到新的链路观测。</p>
     <dl class="agent-rows">
       <div><dt>软件与任务环境</dt><dd>GridWorld 用于检查消息传递与任务分工。HM3D-M³ 将问题带入三维室内导航。固定场景与策略，切换理想、限速、丢包和完全断联信道，可以观察线索缺失对行动的影响。</dd></div>
@@ -347,12 +448,13 @@ nav_parent: /research/
   </section>
 
   <section class="agent-panel" id="cases" aria-labelledby="agent-cases">
+    <div class="agent-links agent-case-links"><a href="#agent-cases">城市火情巡检</a><a href="#airborne-service">空中基站调度</a><a href="#robot-search">多机器人协作</a></div>
     <div class="agent-demo">
       <div>
         <p class="agent-label">LAESim × CoNAH</p>
         <h2 id="agent-cases">城市巡检中的断联恢复</h2>
         <p>无人机在建筑背面发现疑似火情。它保存局部图像，根据历史链路记录飞回有信号的位置，再把图像传给边缘智能体核验。</p>
-        <p>选择时间点查看这次仿真演示，点击画面可看原图。</p>
+        <p><a href="https://arxiv.org/abs/2609.19961">神经符号智能体（NSAAI）</a>将边缘核验回执与多视角定位结果结合，检查现有证据能否支持提交。选择时间点可查看过程，点击画面可看原图。</p>
         <p><a href="#evaluation">查看巡检实验结果 →</a></p>
       </div>
       <fieldset class="agent-frames">
@@ -384,7 +486,22 @@ nav_parent: /research/
       </fieldset>
     </div>
 
-    <h2 class="agent-secondary">多机器人协作</h2>
+    <article class="agent-study" id="airborne-service">
+      <div>
+        <p class="agent-label">空中基站 · 数值仿真</p>
+        <h3>任务时限如何改变通信资源分配？</h3>
+        <p>一个地面节点要在截止时间前传完数据，另一个需要持续的视频速率。大语言模型提取服务对象、时间窗口和阈值，优化器联合计算航迹、发射功率与带宽，最后按 STL 规范逐项核验。</p>
+        <p>以下三组仿真采用 100 米固定飞行高度、固定地面节点和 OFDMA 链路。每组同时检查两项请求。<a href="https://arxiv.org/abs/2612.38678">查看预印本 ↗</a></p>
+      </div>
+      <figure><img loading="lazy" src="{{ figures }}aerial-service.webp" width="1087" height="665" alt="空中基站面向图像上传、状态报告、地图更新和视频流的服务场景"><figcaption>不同节点在各自的时间窗口内请求服务。</figcaption></figure>
+    </article>
+    <dl class="agent-rows agent-service">
+      <div><dt>累计交付与持续速率</dt><dd>前 72 秒向 A1 交付至少 42 Mbit，同时在第 48 至 116 秒为 A2 保持至少 1.15 Mbps。<strong>仿真交付 57.01 Mbit，最低速率 1.78 Mbps。</strong></dd></div>
+      <div><dt>累计交付与滑动窗口</dt><dd>第 76 至 142 秒向 A2 交付至少 18 Mbit。第 36 至 112 秒内，A3 在每个 16 秒窗口都要收到至少 7 Mbit。<strong>仿真交付 26.61 Mbit，窗口最低交付量 11.78 Mbit。</strong></dd></div>
+      <div><dt>累计交付与峰值机会</dt><dd>前 68 秒向 A3 交付至少 24 Mbit，在第 88 至 124 秒为 A4 至少提供一次 1.55 Mbps 的传输机会。<strong>仿真交付 36.42 Mbit，峰值速率 2.05 Mbps。</strong></dd></div>
+    </dl>
+
+    <h2 class="agent-secondary" id="robot-search">多机器人协作</h2>
     <div class="agent-projects">
       <article>
         <h3>GridWorld · 双机器人搜索</h3>
@@ -420,7 +537,8 @@ nav_parent: /research/
     <div class="section-heading">
       <div><p>PUBLICATIONS</p><h2 id="agent-papers">相关论文</h2></div>
     </div>
-    {% include article-list.html articles=papers %}
+    <p class="agent-lead">团队关于无人机感算网络和双基地毫米波雷达跟踪的研究，分别获得 <a href="https://doi.org/10.1109/iswcs69382.2026.11713728">ISWCS 2026 杰出论文奖</a>和 <a href="https://doi.org/10.1109/wcsp68525.2025.1010417">WCSP 2025 最佳论文奖</a>。论文列表可按研究方向、年份与文章类型筛选，预印本单独标注。</p>
+    {% include research-articles.html articles=papers %}
   </section>
   {% endif %}
 
@@ -430,3 +548,4 @@ nav_parent: /research/
   </div>
 </div>
 <script src="{{ base_path }}/assets/js/agent-hub.js" defer></script>
+{% if papers.size > 0 %}<script src="{{ base_path }}/assets/js/article-filter.js" defer></script>{% endif %}

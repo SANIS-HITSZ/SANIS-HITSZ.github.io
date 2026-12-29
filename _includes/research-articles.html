@@ -1,0 +1,7 @@
+  <div class="article-filters" aria-label="文章筛选">
+    <label>研究方向<select data-article-filter="direction"><option value="all">全部方向</option><option value="isac">通信感知定位一体化</option><option value="uav">智能无人机与具身系统</option><option value="vitals">无线生命体征感知</option><option value="agents">具身智能体网络与基础设施</option></select></label>
+    <label>年份<select data-article-filter="year"><option value="all">全部年份</option>{% assign years = include.articles | map: 'year' | uniq | sort | reverse %}{% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></label>
+    <label>文章类型<select data-article-filter="type"><option value="all">全部类型</option><option value="journal">Journal</option><option value="conference">Conference</option><option value="magazine">Magazine</option><option value="preprint">预印本</option></select></label>
+  </div>
+  {% include article-list.html articles=include.articles %}
+  <p class="article-empty" data-article-empty{% if include.articles.size > 0 %} hidden{% endif %}>暂无符合条件的文章。</p>

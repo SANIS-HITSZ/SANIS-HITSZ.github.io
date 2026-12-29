@@ -255,6 +255,65 @@
   .agent-index a { text-align: center; padding: 0.55rem 0; font-size: clamp(0.79rem, 3.55vw, 0.92rem); }
   .agent-panel, .agent-panel [id] { scroll-margin-top: 5.65rem; }
 }
+// Selected results from the low-altitude UAV research programme
+.agent-highlights { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 2.25rem; }
+.agent-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  article > a { display: block; font-size: 1.12rem; line-height: 1.5; color: var(--ink); }
+  article > a:hover { color: var(--blue); }
+  img { width: 100%; display: block; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 1rem; border-radius: 5px; }
+  p { margin-top: 0.55rem; }
+}
+.agent-prototypes {
+  img { aspect-ratio: 4 / 3; background: var(--mist); }
+  article:first-child img { object-fit: contain; background: #fff; border: 1px solid var(--line); }
+}
+.agent-study {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 2.25rem 0;
+  h3 { font-size: 1.45rem; }
+  figure { margin: 0; }
+  img { width: 100%; height: auto; display: block; }
+}
+.agent-study figcaption, .agent-video figcaption { color: var(--muted); font-size: 0.87rem; margin-top: 0.5rem; }
+.agent-video { margin: 0 0 1rem; }
+.agent-video video { background: var(--ink); display: block; width: 100%; height: auto; border-radius: 5px; }
+.agent-trials article { border: 0; padding: 0; }
+.agent-measurements {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--mist);
+  div { flex: 1; }
+  dt { font-size: 0.85rem; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  strong { color: var(--blue); }
+}
+.agent-hub .agent-case-links { margin: 0 0 1.5rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+.agent-service strong { display: block; color: var(--ink); }
+#publications {
+  .article-list { padding: 0; }
+  .article-list h3 { font-size: 1.14rem; overflow-wrap: anywhere; }
+  .article-list p { margin: 0; line-height: 1.65; }
+  .article-list strong { flex: 0 0 14rem; }
+}
+@media (max-width: 900px) {
+  .agent-gallery, .agent-study, .agent-trials { grid-template-columns: 1fr; gap: 1.5rem; }
+  .agent-gallery article > a { font-size: 1.05rem; }
+  .agent-study figure, .agent-video { max-width: 38rem; }
+  .agent-prototypes img { max-height: 18rem; }
+  .agent-gallery img { margin-bottom: 0.7rem; }
+}
+@media (max-width: 450px) {
+  .agent-measurements { padding: 0.8rem; gap: 0.5rem; font-size: 0.89rem; }
+  .agent-case-links { column-gap: 0.75rem; }
+}
 @media print {
   .agent-panel[hidden] { display: block; }
   .agent-index, .agent-end { display: none; }

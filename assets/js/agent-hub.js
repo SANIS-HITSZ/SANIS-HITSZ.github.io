@@ -8,7 +8,12 @@
     const target = document.getElementById(location.hash.slice(1));
     const selected = target?.closest('.agent-panel') || panels[0];
     const wasHidden = selected.hidden;
-    panels.forEach(panel => { panel.hidden = panel !== selected; });
+    panels.forEach(panel => {
+      if (!panel.hidden && panel !== selected) {
+        panel.querySelectorAll('video').forEach(video => video.pause());
+      }
+      panel.hidden = panel !== selected;
+    });
     links.forEach(link => {
       if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

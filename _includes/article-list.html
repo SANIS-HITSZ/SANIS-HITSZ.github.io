@@ -2,7 +2,7 @@
   {% for article in include.articles %}
     <li data-article data-direction="{{ article.direction }}{% if article.related_directions %} {{ article.related_directions | join: ' ' | escape }}{% endif %}" data-year="{{ article.year }}" data-type="{{ article.type }}">
       <div><p>{{ article.type | capitalize }} · {{ article.year }}</p><h3>{% if article.url %}<a href="{{ article.url }}" target="_blank" rel="noopener">{{ article.title }}</a>{% else %}{{ article.title }}{% endif %}</h3><p>{{ article.authors }}</p></div>
-      <strong>{{ article.venue }}</strong>
+      <strong>{{ article.venue }}{% if article.award %}<span class="article-award">{{ article.award }}</span>{% endif %}</strong>
     </li>
   {% endfor %}
 </ul>

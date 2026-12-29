@@ -43,12 +43,12 @@ articles:
     year: "2025"
     direction: "isac"       # isac | uav | vitals | agents
     related_directions: [agents]  # 可选，跨方向展示时使用
-    type: "journal"         # journal | conference | magazine
+    type: "journal"         # journal | conference | magazine | preprint
     venue: "Journal or conference name"
     url: "https://doi.org/..."
 ```
 
-方向取值：`isac` 为通信感知定位一体化，`uav` 为智能无人机与具身系统，`vitals` 为无线生命体征感知，`agents` 为具身智能体网络与基础设施。每篇论文只录入一次。上例以 `isac` 为主方向，加入 `related_directions: [agents]` 后，两种方向均可筛选到这篇文章，具身智能体专题也会自动收录。未设置关联方向的旧条目仍按主方向展示。文章类型会直接映射到筛选控件，请保持小写。
+方向取值：`isac` 为通信感知定位一体化，`uav` 为智能无人机与具身系统，`vitals` 为无线生命体征感知，`agents` 为具身智能体网络与基础设施。每篇论文只录入一次。上例以 `isac` 为主方向，加入 `related_directions: [agents]` 后，两种方向均可筛选到这篇文章，具身智能体专题也会自动收录。未设置关联方向的旧条目仍按主方向展示。文章类型会直接映射到筛选控件，请保持小写。获奖论文可用 `award` 记录奖项名称。公开预印本使用 `preprint` 并链接到公开版本，正式发表后更新原条目。
 
 ## 具身智能体专题
 
@@ -74,6 +74,10 @@ Bilibili 视频使用 iframe，并保留 `autoplay=0`；本地 MP4 放入 `_page
 - `assets/images/research/isac.png`
 - `assets/images/research/uav-mas.png`
 - `assets/images/research/wireless-vitals.png`
+
+## 专题成果与视频
+
+专题的 `#highlights` 汇总成果，具体实验嵌入相应栏目。短片使用 `_includes/agent-video.html`，例如 `{% include agent-video.html clip="uwb-flight" caption="室内飞行实验" %}`。同名的 MP4 和 WebP 封面分别放入 `assets/video/agents/` 和 `assets/images/research/agents/`。页面按需加载视频。
 
 ## 硬件平台与产品目录
 
